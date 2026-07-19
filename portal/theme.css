@@ -1,0 +1,456 @@
+/* ============================================================
+   GLOBAL THEME — Sports Hall Booking System
+   File: portal/theme.css
+   Description: Design system with CSS custom properties,
+                typography, utility classes, widget primitives,
+                animations, and responsive layout helpers.
+   ============================================================ */
+
+/* ==================== GOOGLE FONTS ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap');
+
+/* ==================== CSS CUSTOM PROPERTIES (Light Mode) ==================== */
+:root {
+  /* === BRAND PALETTE === */
+  --primary:        #1565C0;
+  --primary-dark:   #0D47A1;
+  --primary-light:  #1E88E5;
+  --primary-glow:   rgba(21, 101, 192, 0.08);
+
+  --secondary:      #00ACC1;
+  --accent:         #7C4DFF;
+
+  /* === STATUS COLORS === */
+  --success:        #2E7D32;
+  --success-bg:     rgba(46, 125, 50, 0.08);
+  --warning:        #E65100;
+  --warning-bg:     rgba(230, 81, 0, 0.08);
+  --danger:         #C62828;
+  --danger-bg:      rgba(198, 40, 40, 0.08);
+  --info:           #0277BD;
+  --info-bg:        rgba(2, 119, 189, 0.08);
+
+  /* === BACKGROUNDS === */
+  --bg:             #F4F6FB;
+  --bg-card:        #FFFFFF;
+  --bg-section:     #F8FAFF;
+  --bg-hover:       #EEF2FF;
+
+  /* === TEXT === */
+  --text-primary:   #0D1B2A;
+  --text-secondary: #3D5A80;
+  --text-muted:     #8A9BB5;
+
+  /* === BORDERS === */
+  --border:         #E3E8F0;
+  --border-light:   #F0F4F9;
+
+  /* === GRADIENTS === */
+  --gradient-hero:    linear-gradient(135deg, #0D47A1 0%, #00ACC1 100%);
+  --gradient-primary: linear-gradient(135deg, #1565C0, #00ACC1);
+  --gradient-card:    linear-gradient(135deg, #EEF2FF, #F0F8FF);
+
+  /* === SHADOWS === */
+  --shadow-sm:   0 2px 8px rgba(13, 27, 42, 0.06);
+  --shadow-md:   0 4px 16px rgba(13, 27, 42, 0.1);
+  --shadow-lg:   0 8px 32px rgba(13, 27, 42, 0.15);
+  --shadow-card: 0 2px 12px rgba(13, 27, 42, 0.08);
+
+  /* === RADIUS === */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   20px;
+  --radius-full: 999px;
+
+  /* === TRANSITIONS === */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow:   0.4s ease;
+
+  /* === TYPOGRAPHY === */
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+}
+
+/* ==================== DARK MODE ==================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:             #0D1B2A;
+    --bg-card:        #152131;
+    --bg-section:     #1A2A3A;
+    --bg-hover:       #1E3050;
+    --text-primary:   #E8EEFF;
+    --text-secondary: #9ABEDC;
+    --text-muted:     #5A7A9A;
+    --border:         #2A3F55;
+    --border-light:   #1F3048;
+    --shadow-card:    0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ==================== GLOBAL RESET & BASE ==================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family:     var(--font-body);
+  font-size:       16px;
+  line-height:     1.6;
+  color:           var(--text-primary);
+  background:      var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); text-decoration: none; transition: color var(--transition-fast); }
+a:hover { color: var(--primary-dark); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ==================== TYPOGRAPHY ==================== */
+.sphall-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+.sphall-h1 { font-size: clamp(2rem, 5vw, 3.5rem);   font-weight: 900; line-height: 1.1; }
+.sphall-h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.2; }
+.sphall-h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 700; line-height: 1.3; }
+.sphall-h4 { font-size: 1.125rem;  font-weight: 700; line-height: 1.4; }
+.sphall-lead { font-size: 1.0625rem; color: var(--text-secondary); line-height: 1.7; }
+.sphall-caption { font-size: 0.8125rem; color: var(--text-muted); }
+.sphall-label { font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px; }
+
+/* ==================== LAYOUT ==================== */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.row { display: flex; flex-wrap: wrap; margin: 0 -12px; }
+[class*="col-"] { padding: 0 12px; }
+.col-lg-4 { width: 100%; }
+.col-lg-5 { width: 100%; }
+.col-lg-6 { width: 100%; }
+.col-lg-7 { width: 100%; }
+.col-lg-8 { width: 100%; }
+.col-lg-12 { width: 100%; }
+
+@media (min-width: 992px) {
+  .col-lg-4 { width: 33.333%; }
+  .col-lg-5 { width: 41.667%; }
+  .col-lg-6 { width: 50%; }
+  .col-lg-7 { width: 58.333%; }
+  .col-lg-8 { width: 66.667%; }
+  .col-lg-12 { width: 100%; }
+}
+
+@media (min-width: 768px) {
+  .col-sm-6 { width: 50%; }
+  .col-md-12 { width: 100%; }
+}
+
+.sphall-section { padding: 56px 0; }
+.sphall-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 992px) { .sphall-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 576px) { .sphall-grid-3 { grid-template-columns: 1fr; } }
+
+/* Flexbox utilities */
+.sphall-flex         { display: flex; }
+.sphall-flex-between { display: flex; justify-content: space-between; align-items: center; }
+.sphall-flex-center  { display: flex; justify-content: center; align-items: center; }
+.sphall-gap-sm       { gap: 8px; }
+.sphall-w-full       { width: 100%; }
+
+/* Spacing */
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 4px !important; }
+.mb-2 { margin-bottom: 8px !important; }
+.mb-3 { margin-bottom: 16px !important; }
+.mb-4 { margin-bottom: 24px !important; }
+.mt-2 { margin-top: 8px !important; }
+.mt-3 { margin-top: 16px !important; }
+.ml-2 { margin-left: 8px !important; }
+.p-3  { padding: 16px !important; }
+
+/* ==================== CARD ==================== */
+.sphall-card {
+  background:    var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow:    var(--shadow-card);
+  border:        1px solid var(--border);
+  transition:    box-shadow var(--transition-normal), transform var(--transition-normal);
+  overflow:      hidden;
+}
+.sphall-card:hover { box-shadow: var(--shadow-md); }
+
+/* Hall Card */
+.sphall-hall-card { cursor: default; }
+.sphall-hall-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.sphall-hall-img-wrap { position: relative; overflow: hidden; }
+.sphall-hall-img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.4s ease; }
+.sphall-hall-card:hover .sphall-hall-img { transform: scale(1.04); }
+.sphall-hall-img-overlay { position: absolute; top: 12px; right: 12px; }
+.sphall-hall-body { padding: 20px; }
+.sphall-hall-meta { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.sphall-hall-meta-item { font-size: 0.8125rem; color: var(--text-secondary); }
+
+/* ==================== BOOKING CARD ==================== */
+.sphall-booking-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  transition: box-shadow var(--transition-fast);
+}
+.sphall-booking-card:hover { box-shadow: var(--shadow-md); }
+.sphall-booking-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* ==================== BADGES ==================== */
+.badge-sphall {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.badge-available    { background: var(--success-bg); color: var(--success); }
+.badge-pending      { background: rgba(230,81,0,0.1); color: var(--warning); }
+.badge-approved     { background: var(--success-bg); color: var(--success); }
+.badge-rejected     { background: var(--danger-bg);  color: var(--danger); }
+.badge-cancelled    { background: var(--border);     color: var(--text-muted); }
+.badge-completed    { background: var(--info-bg);    color: var(--info); }
+.badge-maintenance  { background: rgba(230,81,0,0.1); color: var(--warning); }
+
+/* ==================== AMENITY TAGS ==================== */
+.sphall-amenity-tag {
+  display: inline-block;
+  background: var(--bg-section);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  margin: 2px 3px 2px 0;
+}
+
+/* ==================== FILTER CHIPS ==================== */
+.sphall-filter-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.sphall-chip {
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.sphall-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-glow); }
+.sphall-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* ==================== BUTTONS ==================== */
+.btn-sphall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+.btn-sphall:disabled, .btn-sphall[disabled] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+.btn-sphall-primary  { background: var(--gradient-primary); color: white; box-shadow: 0 4px 12px rgba(21,101,192,0.3); }
+.btn-sphall-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(21,101,192,0.4); color: white; }
+.btn-sphall-outline  { background: transparent; border-color: var(--primary); color: var(--primary); }
+.btn-sphall-outline:hover { background: var(--primary-glow); }
+.btn-sphall-ghost    { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: white; backdrop-filter: blur(10px); }
+.btn-sphall-ghost:hover { background: rgba(255,255,255,0.25); color: white; }
+.btn-sphall-success  { background: var(--success); color: white; border: none; }
+.btn-sphall-success:hover { background: #1B5E20; color: white; }
+.btn-sphall-danger   { background: var(--danger); color: white; border: none; }
+.btn-sphall-danger:hover { background: #8E0000; color: white; }
+.btn-sphall-sm { padding: 6px 14px; font-size: 0.8125rem; }
+.btn-sphall-lg { padding: 14px 32px; font-size: 1rem; }
+
+/* ==================== FORM ELEMENTS ==================== */
+.sphall-form-group { margin-bottom: 18px; }
+.sphall-input,
+.sphall-select,
+.sphall-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+}
+.sphall-input:focus,
+.sphall-select:focus,
+.sphall-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+.sphall-input.error,
+.sphall-select.error,
+.sphall-textarea.error { border-color: var(--danger); }
+.sphall-textarea { resize: vertical; min-height: 80px; }
+.sphall-error-msg { color: var(--danger); font-size: 0.8rem; margin-top: 4px; }
+.required { color: var(--danger); }
+
+/* ==================== SLOT GRID ==================== */
+.sphall-slot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sphall-slot {
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+.sphall-slot.available { background: var(--success-bg); color: var(--success); }
+.sphall-slot.booked    { background: var(--danger-bg);  color: var(--danger); }
+
+/* ==================== PAGINATION ==================== */
+.sphall-pagination { display: flex; gap: 6px; justify-content: center; padding: 24px 0; flex-wrap: wrap; }
+.sphall-page-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition-fast);
+}
+.sphall-page-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-glow); }
+.sphall-page-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+.sphall-page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ==================== MODAL ==================== */
+.sphall-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 27, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+.sphall-modal {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ==================== EMPTY STATE ==================== */
+.sphall-empty {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--text-muted);
+}
+.sphall-empty-icon { font-size: 3.5rem; margin-bottom: 16px; opacity: 0.7; }
+
+/* ==================== LOADING SKELETON ==================== */
+.sphall-skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, var(--bg-section) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-md);
+  animation: shimmer 1.5s infinite;
+  display: block;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ==================== SPINNER ==================== */
+.sphall-spinner {
+  display: inline-block;
+  width: 24px; height: 24px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ==================== ANIMATIONS ==================== */
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s ease both;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(1.2); }
+}
+
+/* Animation delays */
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+
+/* ==================== BREADCRUMB ==================== */
+.sphall-breadcrumb { display: flex; gap: 8px; align-items: center; font-size: 0.8125rem; }
+.sphall-breadcrumb a { text-decoration: none; transition: color var(--transition-fast); }
+.breadcrumb-sep { opacity: 0.5; }
+
+/* ==================== RULES LIST ==================== */
+.rules-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rules-list li { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .btn-sphall-lg { padding: 12px 24px; font-size: 0.9375rem; }
+  .sphall-section { padding: 40px 0; }
+  .sphall-modal { padding: 24px; }
+}
+@media (max-width: 576px) {
+  .sphall-slot-grid { grid-template-columns: repeat(3, 1fr); }
+}

@@ -1,0 +1,367 @@
+<!--
+  ============================================================
+  WIDGET: Hall Management (sphall_hall_management)
+  Page: sphall_hall_management
+  Roles: x_snc_sphall_admin
+  Description: Admin CRUD interface for managing sports halls.
+               Create, edit, activate/deactivate halls directly
+               from the Service Portal.
+  ============================================================
+-->
+
+<div class="sphall-hall-mgmt-widget">
+
+  <!-- Header -->
+  <section class="mgmt-header">
+    <div class="container">
+      <div class="sphall-flex-between mgmt-header-inner">
+        <div>
+          <nav class="sphall-breadcrumb">
+            <a href="?id=sphall_admin">Admin Dashboard</a>
+            <span class="breadcrumb-sep">›</span>
+            <span>Hall Management</span>
+          </nav>
+          <h1 class="sphall-h2 sphall-display mgmt-title">🏟️ Hall Management</h1>
+          <p class="mgmt-subtitle">{{c.data.halls.length}} halls configured</p>
+        </div>
+        <button
+          class="btn-sphall btn-sphall-primary"
+          ng-click="c.openForm(null)"
+          id="add-hall-btn"
+        >
+          + Add New Hall
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container mgmt-container">
+
+    <!-- Access Denied -->
+    <div class="sphall-empty" ng-if="!c.data.isAdmin" style="padding:80px 0">
+      <div class="sphall-empty-icon">🔒</div>
+      <h2 class="sphall-h2">Access Denied</h2>
+      <p class="sphall-lead">Only administrators can manage halls.</p>
+    </div>
+
+    <!-- ==================== HALLS TABLE ==================== -->
+    <div ng-if="c.data.isAdmin">
+
+      <!-- Search + Filter Bar -->
+      <div class="mgmt-toolbar">
+        <div class="listing-search-wrap" style="flex:1;min-width:200px">
+          <svg class="listing-search-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input
+            type="text"
+            class="sphall-input listing-search-input"
+            id="hall-mgmt-search"
+            placeholder="Search halls..."
+            ng-model="c.search"
+            aria-label="Search halls"
+          />
+        </div>
+        <select class="sphall-select" style="width:180px" ng-model="c.statusFilter" id="mgmt-status-filter">
+          <option value="">All Statuses</option>
+          <option value="active">Active</option>
+          <option value="maintenance">Maintenance</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+
+      <!-- Alert -->
+      <div class="sphall-alert sphall-alert-success mb-3" ng-if="c.data.saveSuccess">
+        <span class="alert-icon">✅</span>
+        <span><strong>Success!</strong> Hall {{c.data.savedHallName}} has been saved.</span>
+      </div>
+      <div class="sphall-alert sphall-alert-danger mb-3" ng-if="c.data.saveError">
+        <span class="alert-icon">⚠️</span>
+        <span><strong>Error:</strong> {{c.data.errorMessage}}</span>
+      </div>
+
+      <!-- Empty -->
+      <div class="sphall-empty" ng-if="c.filteredHalls().length === 0" style="padding:48px">
+        <div class="sphall-empty-icon">🏟️</div>
+        <h3 class="sphall-h3">No halls found</h3>
+        <p class="sphall-lead">Add your first sports hall to get started.</p>
+      </div>
+
+      <!-- Halls Table -->
+      <div class="sphall-card mgmt-table-card" ng-if="c.filteredHalls().length > 0">
+        <div class="admin-table-wrap">
+          <table class="admin-table" role="grid">
+            <thead>
+              <tr>
+                <th>Hall Name</th>
+                <th>Type</th>
+                <th>Capacity</th>
+                <th>Rate</th>
+                <th>Approval</th>
+                <th>Status</th>
+                <th style="width:160px">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="hall in c.filteredHalls()" id="hall-row-{{hall.sys_id}}">
+                <td>
+                  <div class="hall-name-cell">
+                    <span class="hall-type-icon-sm">{{c.getHallIcon(hall.hall_type)}}</span>
+                    <strong>{{hall.hall_name}}</strong>
+                  </div>
+                  <div class="hall-location-sub">📍 {{hall.location}}</div>
+                </td>
+                <td>{{c.getHallTypeLabel(hall.hall_type)}}</td>
+                <td>{{hall.capacity}}</td>
+                <td>
+                  <span ng-if="hall.hourly_rate > 0">${{hall.hourly_rate}}/hr</span>
+                  <span ng-if="hall.hourly_rate == 0" style="color:var(--success);font-weight:700">Free</span>
+                </td>
+                <td>
+                  <span ng-if="hall.requires_approval">⏳ Required</span>
+                  <span ng-if="!hall.requires_approval" style="color:var(--success)">⚡ Auto</span>
+                </td>
+                <td>
+                  <span class="badge-sphall" ng-class="c.getStatusBadge(hall.status)">{{c.getStatusLabel(hall.status)}}</span>
+                </td>
+                <td>
+                  <div class="mgmt-row-actions">
+                    <button
+                      class="btn-sphall btn-sphall-outline btn-sphall-sm"
+                      ng-click="c.openForm(hall)"
+                      id="edit-{{hall.sys_id}}"
+                    >✏️ Edit</button>
+                    <button
+                      class="btn-sphall btn-sphall-sm"
+                      ng-class="hall.status === 'active' ? 'btn-sphall-danger' : 'btn-sphall-success'"
+                      ng-click="c.toggleStatus(hall)"
+                      id="toggle-{{hall.sys_id}}"
+                    >
+                      <span ng-if="hall.status === 'active'">Deactivate</span>
+                      <span ng-if="hall.status !== 'active'">Activate</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CREATE / EDIT MODAL ==================== -->
+  <div class="sphall-modal-overlay" ng-if="c.showForm" role="dialog" aria-modal="true" aria-labelledby="hall-form-title">
+    <div class="sphall-modal hall-form-modal" ng-click="$event.stopPropagation()">
+
+      <div class="hall-form-header">
+        <h2 class="sphall-h3" id="hall-form-title">
+          {{c.editingHall ? '✏️ Edit Hall' : '➕ Add New Hall'}}
+        </h2>
+        <button class="modal-close-btn" ng-click="c.closeForm()" aria-label="Close">✕</button>
+      </div>
+
+      <form name="hallForm" ng-submit="c.saveHall()" novalidate>
+
+        <!-- Row 1: Name + Type -->
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="sphall-form-group">
+              <label class="sphall-label" for="fld-name">Hall Name <span class="required">*</span></label>
+              <input type="text" class="sphall-input" id="fld-name" ng-model="c.form.hall_name" required maxlength="100" placeholder="e.g. Main Basketball Court" />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="sphall-form-group">
+              <label class="sphall-label" for="fld-type">Hall Type <span class="required">*</span></label>
+              <select class="sphall-select" id="fld-type" ng-model="c.form.hall_type" required>
+                <option value="">Select type...</option>
+                <option ng-repeat="t in c.data.hallTypes" value="{{t.value}}">{{t.icon}} {{t.label}}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Capacity + Rate -->
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="sphall-form-group">
+              <label class="sphall-label" for="fld-capacity">Capacity <span class="required">*</span></label>
+              <input type="number" class="sphall-input" id="fld-capacity" ng-model="c.form.capacity" min="1" max="10000" required placeholder="Max number of people" />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="sphall-form-group">
+              <label class="sphall-label" for="fld-rate">Hourly Rate ($)</label>
+              <input type="number" class="sphall-input" id="fld-rate" ng-model="c.form.hourly_rate" min="0" step="0.01" placeholder="0 = Free" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="sphall-form-group">
+          <label class="sphall-label" for="fld-location">Location <span class="required">*</span></label>
+          <input type="text" class="sphall-input" id="fld-location" ng-model="c.form.location" required maxlength="255" placeholder="e.g. Block A, Level 2" />
+        </div>
+
+        <!-- Description -->
+        <div class="sphall-form-group">
+          <label class="sphall-label" for="fld-desc">Description</label>
+          <textarea class="sphall-textarea" id="fld-desc" ng-model="c.form.description" rows="3" maxlength="1000" placeholder="Describe the hall, its features and any special instructions..."></textarea>
+        </div>
+
+        <!-- Amenities -->
+        <div class="sphall-form-group">
+          <label class="sphall-label" for="fld-amenities">Amenities <span class="sphall-caption">(comma-separated)</span></label>
+          <input type="text" class="sphall-input" id="fld-amenities" ng-model="c.form.amenities" placeholder="e.g. Changing Rooms, Showers, Equipment Store, Air Conditioning" />
+        </div>
+
+        <!-- Image URL -->
+        <div class="sphall-form-group">
+          <label class="sphall-label" for="fld-img">Image URL</label>
+          <input type="url" class="sphall-input" id="fld-img" ng-model="c.form.image_url" placeholder="https://..." />
+          <div class="img-preview-wrap" ng-if="c.form.image_url">
+            <img ng-src="{{c.form.image_url}}" alt="Preview" class="img-preview" onerror="this.style.display='none'" />
+          </div>
+        </div>
+
+        <!-- Row 3: Status + Approval -->
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="sphall-form-group">
+              <label class="sphall-label" for="fld-status">Status</label>
+              <select class="sphall-select" id="fld-status" ng-model="c.form.status">
+                <option value="active">Active</option>
+                <option value="maintenance">Under Maintenance</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="sphall-form-group">
+              <label class="sphall-label" for="fld-approval">Approval Required</label>
+              <div class="toggle-wrap">
+                <input type="checkbox" id="fld-approval" ng-model="c.form.requires_approval" class="toggle-input" />
+                <label for="fld-approval" class="toggle-label">
+                  <span ng-if="c.form.requires_approval">⏳ Manager approval required</span>
+                  <span ng-if="!c.form.requires_approval">⚡ Instant booking</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="hall-form-actions">
+          <button type="button" class="btn-sphall btn-sphall-outline" ng-click="c.closeForm()" id="cancel-hall-form-btn">Cancel</button>
+          <button
+            type="submit"
+            class="btn-sphall btn-sphall-primary"
+            id="save-hall-btn"
+            ng-disabled="hallForm.$invalid || c.data.saving"
+          >
+            <span ng-if="!c.data.saving">💾 {{c.editingHall ? 'Update Hall' : 'Create Hall'}}</span>
+            <span ng-if="c.data.saving" class="sphall-flex sphall-gap-sm sphall-flex-center">
+              <span class="sphall-spinner" style="width:16px;height:16px;border-width:2px"></span>
+              Saving...
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<style>
+/* ==================== HALL MANAGEMENT STYLES ==================== */
+.mgmt-header {
+  background: linear-gradient(135deg, #0D1B2A, #1565C0);
+  padding: 32px 0;
+}
+.mgmt-header-inner { flex-wrap: wrap; gap: 16px; }
+.mgmt-title   { color: white; margin: 8px 0 4px; }
+.mgmt-subtitle { color: rgba(255,255,255,0.7); font-size: 0.875rem; }
+
+.mgmt-container { padding-top: 32px; padding-bottom: 64px; }
+
+.mgmt-toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.mgmt-table-card { margin-bottom: 24px; overflow: visible; }
+
+.hall-name-cell { display: flex; align-items: center; gap: 8px; }
+.hall-type-icon-sm { font-size: 1.1rem; }
+.hall-location-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; padding-left: 26px; }
+.mgmt-row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Hall Form Modal */
+.hall-form-modal {
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.hall-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-close-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-section);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition-fast);
+}
+.modal-close-btn:hover { background: var(--danger-bg); color: var(--danger); }
+
+.hall-form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+/* Image preview */
+.img-preview-wrap { margin-top: 8px; border-radius: var(--radius-md); overflow: hidden; }
+.img-preview { width: 100%; max-height: 160px; object-fit: cover; }
+
+/* Toggle */
+.toggle-wrap { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+.toggle-input { display: none; }
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+.toggle-input:checked + .toggle-label {
+  border-color: var(--warning);
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.mb-3 { margin-bottom: 16px; }
+</style>

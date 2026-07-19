@@ -1,0 +1,1021 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<unload log_date="2024-01-01 00:00:00">
+
+  <!-- Combined SPHALL Tables Update Set -->
+  <sys_update_set action="INSERT_OR_UPDATE">
+    <application>Sports Hall Booking System</application>
+    <description>All SPHALL table definitions combined</description>
+    <name>SPHALL All Tables Combined</name>
+    <state>loaded</state>
+    <sys_class_name>sys_update_set</sys_class_name>
+    <sys_id>sphall_update_set_all_tables_combined</sys_id>
+  </sys_update_set>
+
+<!-- ==================== UPDATE SET ==================== -->
+  
+
+  <!-- ==================== TABLE DEFINITION ==================== -->
+  <sys_db_object action="INSERT_OR_UPDATE">
+    <access>public</access>
+    <caller_access/>
+    <client_callable>false</client_callable>
+    <create_access_controls/>
+    <extends_table_name/>
+    <is_extendable>false</is_extendable>
+    <label>Sports Hall</label>
+    <name>x_snc_sphall_hall</name>
+    <numberref/>
+    <provider_class/>
+    <read_access_controls/>
+    <super_class>task</super_class>
+    <sys_class_name>sys_db_object</sys_class_name>
+    <sys_id>sphall_table_hall_001</sys_id>
+    <sys_name>x_snc_sphall_hall</sys_name>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <user_role/>
+    <write_access_controls/>
+  </sys_db_object>
+
+  <!-- ==================== FIELDS ==================== -->
+
+  <!-- Hall Name -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <array>false</array>
+    <calculation/>
+    <choice>0</choice>
+    <choice_field/>
+    <choice_table/>
+    <column_label>Hall Name</column_label>
+    <comments>Name of the sports hall or facility</comments>
+    <default_value/>
+    <dependent/>
+    <dependent_on_field/>
+    <dynamic_creation>false</dynamic_creation>
+    <dynamic_creation_script/>
+    <dynamic_default_value/>
+    <dynamic_ref_quals/>
+    <element>hall_name</element>
+    <element_reference>false</element_reference>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>100</max_length>
+    <name>x_snc_sphall_hall</name>
+    <read_only>false</read_only>
+    <reference/>
+    <reference_cascade_rule/>
+    <reference_floats>false</reference_floats>
+    <reference_key/>
+    <reference_qual/>
+    <reference_type/>
+    <sizeclass>0</sizeclass>
+    <spell_check>false</spell_check>
+    <staged>false</staged>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_hall_name</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <table_reference>false</table_reference>
+    <unique>false</unique>
+    <use_dynamic_default>false</use_dynamic_default>
+    <use_reference_qualifier>simple</use_reference_qualifier>
+    <virtual>false</virtual>
+  </sys_dictionary>
+
+  <!-- Hall Type -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <array>false</array>
+    <choice>1</choice>
+    <column_label>Hall Type</column_label>
+    <comments>Type/category of sports hall</comments>
+    <element>hall_type</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>40</max_length>
+    <name>x_snc_sphall_hall</name>
+    <read_only>false</read_only>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_hall_type</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Hall Type Choices -->
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>indoor_court</choice>
+    <dependent_value/>
+    <element>hall_type</element>
+    <inactive>false</inactive>
+    <label>Indoor Court</label>
+    <name>x_snc_sphall_hall</name>
+    <sequence>1</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_hall_type_indoor</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>outdoor_ground</choice>
+    <element>hall_type</element>
+    <inactive>false</inactive>
+    <label>Outdoor Ground</label>
+    <name>x_snc_sphall_hall</name>
+    <sequence>2</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_hall_type_outdoor</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>swimming_pool</choice>
+    <element>hall_type</element>
+    <inactive>false</inactive>
+    <label>Swimming Pool</label>
+    <name>x_snc_sphall_hall</name>
+    <sequence>3</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_hall_type_pool</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>gymnasium</choice>
+    <element>hall_type</element>
+    <inactive>false</inactive>
+    <label>Gymnasium</label>
+    <name>x_snc_sphall_hall</name>
+    <sequence>4</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_hall_type_gym</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>multipurpose</choice>
+    <element>hall_type</element>
+    <inactive>false</inactive>
+    <label>Multipurpose Hall</label>
+    <name>x_snc_sphall_hall</name>
+    <sequence>5</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_hall_type_multi</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+
+  <!-- Capacity -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Capacity</column_label>
+    <comments>Maximum number of people the hall can accommodate</comments>
+    <element>capacity</element>
+    <internal_type>integer</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_hall</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_capacity</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Location -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Location</column_label>
+    <comments>Physical location / building of the hall</comments>
+    <element>location</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>255</max_length>
+    <name>x_snc_sphall_hall</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_location</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Description -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Description</column_label>
+    <comments>Detailed description of the hall and its facilities</comments>
+    <element>description</element>
+    <internal_type>html</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_hall</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_description</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Status -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <choice>1</choice>
+    <column_label>Status</column_label>
+    <default_value>active</default_value>
+    <comments>Operational status of the hall</comments>
+    <element>status</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>20</max_length>
+    <name>x_snc_sphall_hall</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_hall_status</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>active</choice>
+    <element>status</element>
+    <inactive>false</inactive>
+    <label>Active</label>
+    <name>x_snc_sphall_hall</name>
+    <sequence>1</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_hall_status_active</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>maintenance</choice>
+    <element>status</element>
+    <inactive>false</inactive>
+    <label>Under Maintenance</label>
+    <name>x_snc_sphall_hall</name>
+    <sequence>2</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_hall_status_maint</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>inactive</choice>
+    <element>status</element>
+    <inactive>false</inactive>
+    <label>Inactive</label>
+    <name>x_snc_sphall_hall</name>
+    <sequence>3</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_hall_status_inactive</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+
+  <!-- Image URL -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Image URL</column_label>
+    <comments>URL or attachment sys_id for the hall image</comments>
+    <element>image_url</element>
+    <internal_type>url</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>512</max_length>
+    <name>x_snc_sphall_hall</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_image_url</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Amenities (JSON array of amenities) -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Amenities</column_label>
+    <comments>Comma-separated list of amenities e.g. Parking,Showers,Lockers</comments>
+    <element>amenities</element>
+    <internal_type>string</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>500</max_length>
+    <name>x_snc_sphall_hall</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_amenities</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Hourly Rate -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Hourly Rate ($)</column_label>
+    <comments>Hourly booking rate in USD (0 = free)</comments>
+    <default_value>0</default_value>
+    <element>hourly_rate</element>
+    <internal_type>decimal</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_hall</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_hourly_rate</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Requires Approval flag -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Requires Approval</column_label>
+    <comments>If true, bookings for this hall require manager approval</comments>
+    <default_value>true</default_value>
+    <element>requires_approval</element>
+    <internal_type>boolean</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_hall</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_requires_approval</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- ==================== FORM LAYOUT ==================== -->
+  <sys_ui_section action="INSERT_OR_UPDATE">
+    <caption>Hall Information</caption>
+    <name>x_snc_sphall_hall</name>
+    <position>0</position>
+    <sys_class_name>sys_ui_section</sys_class_name>
+    <sys_id>sphall_ui_section_hall_001</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <view/>
+  </sys_ui_section>
+
+  <sys_ui_element action="INSERT_OR_UPDATE">
+    <element>hall_name</element>
+    <element_alternative_label/>
+    <field_list/>
+    <name>x_snc_sphall_hall</name>
+    <position>0</position>
+    <section display_value="Hall Information">sphall_ui_section_hall_001</section>
+    <sys_class_name>sys_ui_element</sys_class_name>
+    <sys_id>sphall_ui_elem_hall_name</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>0</type>
+  </sys_ui_element>
+
+<!-- ==================== TABLE DEFINITION ==================== -->
+  <sys_db_object action="INSERT_OR_UPDATE">
+    <access>public</access>
+    <create_access_controls>true</create_access_controls>
+    <label>Booking</label>
+    <name>x_snc_sphall_booking</name>
+    <number_ref>
+      <number_prefix>SHB</number_prefix>
+      <starting_number>1000</starting_number>
+    </number_ref>
+    <sys_class_name>sys_db_object</sys_class_name>
+    <sys_id>sphall_table_booking_001</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_db_object>
+
+  <!-- ==================== FIELDS ==================== -->
+
+  <!-- Booking Number (auto-generated) -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Booking Number</column_label>
+    <comments>Auto-generated unique booking reference number (format: SHB1000)</comments>
+    <default_value/>
+    <element>number</element>
+    <internal_type>string</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>20</max_length>
+    <name>x_snc_sphall_booking</name>
+    <read_only>true</read_only>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_booking_number</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- User (reference to sys_user) -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Requested By</column_label>
+    <comments>The user who submitted this booking</comments>
+    <element>requested_by</element>
+    <internal_type>reference</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_booking</name>
+    <reference>sys_user</reference>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_requested_by</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Sports Hall (reference) -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Sports Hall</column_label>
+    <comments>Reference to the sports hall being booked</comments>
+    <element>sports_hall</element>
+    <internal_type>reference</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_booking</name>
+    <reference>x_snc_sphall_hall</reference>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_sports_hall</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Booking Date -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Booking Date</column_label>
+    <comments>Date for which the hall is being booked</comments>
+    <element>booking_date</element>
+    <internal_type>glide_date</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_booking_date</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Start Time -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Start Time</column_label>
+    <comments>Booking start time</comments>
+    <element>start_time</element>
+    <internal_type>glide_time</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_start_time</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- End Time -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>End Time</column_label>
+    <comments>Booking end time</comments>
+    <element>end_time</element>
+    <internal_type>glide_time</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_end_time</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Purpose -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Purpose</column_label>
+    <comments>Reason or purpose for the booking</comments>
+    <element>purpose</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>500</max_length>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_purpose</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Number of Attendees -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Number of Attendees</column_label>
+    <comments>Expected number of attendees</comments>
+    <element>attendees</element>
+    <internal_type>integer</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_attendees</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Status -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <choice>1</choice>
+    <column_label>Status</column_label>
+    <default_value>pending</default_value>
+    <comments>Current status of the booking</comments>
+    <element>status</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>20</max_length>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_booking_status</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Status Choices -->
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>pending</choice>
+    <element>status</element>
+    <inactive>false</inactive>
+    <label>Pending Approval</label>
+    <name>x_snc_sphall_booking</name>
+    <sequence>1</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_booking_pending</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>approved</choice>
+    <element>status</element>
+    <inactive>false</inactive>
+    <label>Approved</label>
+    <name>x_snc_sphall_booking</name>
+    <sequence>2</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_booking_approved</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>rejected</choice>
+    <element>status</element>
+    <inactive>false</inactive>
+    <label>Rejected</label>
+    <name>x_snc_sphall_booking</name>
+    <sequence>3</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_booking_rejected</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>cancelled</choice>
+    <element>status</element>
+    <inactive>false</inactive>
+    <label>Cancelled</label>
+    <name>x_snc_sphall_booking</name>
+    <sequence>4</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_booking_cancelled</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>completed</choice>
+    <element>status</element>
+    <inactive>false</inactive>
+    <label>Completed</label>
+    <name>x_snc_sphall_booking</name>
+    <sequence>5</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_booking_completed</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+
+  <!-- Requested On -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Requested On</column_label>
+    <comments>Date and time when the booking was submitted</comments>
+    <element>requested_on</element>
+    <internal_type>glide_date_time</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_requested_on</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Approved By -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Approved/Rejected By</column_label>
+    <comments>Manager who approved or rejected the booking</comments>
+    <element>approved_by</element>
+    <internal_type>reference</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_booking</name>
+    <reference>sys_user</reference>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_approved_by</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Approval Date -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Action Date</column_label>
+    <comments>Date when the booking was approved or rejected</comments>
+    <element>approval_date</element>
+    <internal_type>glide_date_time</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_approval_date</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Rejection Reason -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Rejection Reason</column_label>
+    <comments>Reason provided when a booking is rejected</comments>
+    <element>rejection_reason</element>
+    <internal_type>string</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>1000</max_length>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_rejection_reason</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Cancellation Reason -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Cancellation Reason</column_label>
+    <comments>Reason provided when user cancels the booking</comments>
+    <element>cancellation_reason</element>
+    <internal_type>string</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>500</max_length>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_cancellation_reason</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Reminder Sent flag -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Reminder Sent</column_label>
+    <comments>Tracks if the 24-hour reminder email has been sent</comments>
+    <default_value>false</default_value>
+    <element>reminder_sent</element>
+    <internal_type>boolean</internal_type>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_reminder_sent</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- 10-Min Reminder Sent flag -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>10-Min Reminder Sent</column_label>
+    <comments>Tracks if the 10-minute reminder email has been sent</comments>
+    <default_value>false</default_value>
+    <element>reminder_10m_sent</element>
+    <internal_type>boolean</internal_type>
+    <name>x_snc_sphall_booking</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_reminder_10m_sent</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+<sys_db_object action="INSERT_OR_UPDATE">
+    <access>public</access>
+    <label>Time Slot</label>
+    <name>x_snc_sphall_time_slot</name>
+    <sys_class_name>sys_db_object</sys_class_name>
+    <sys_id>sphall_table_time_slot_001</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_db_object>
+
+  <!-- Hall Reference -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Sports Hall</column_label>
+    <element>hall</element>
+    <internal_type>reference</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_time_slot</name>
+    <reference>x_snc_sphall_hall</reference>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_slot_hall</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Date -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Date</column_label>
+    <element>slot_date</element>
+    <internal_type>glide_date</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_time_slot</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_slot_date</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Start Time -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Start Time</column_label>
+    <element>start_time</element>
+    <internal_type>glide_time</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_time_slot</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_slot_start</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- End Time -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>End Time</column_label>
+    <element>end_time</element>
+    <internal_type>glide_time</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_time_slot</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_slot_end</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Availability -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <choice>1</choice>
+    <column_label>Availability</column_label>
+    <default_value>available</default_value>
+    <element>availability</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>20</max_length>
+    <name>x_snc_sphall_time_slot</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_slot_availability</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>available</choice>
+    <element>availability</element>
+    <label>Available</label>
+    <name>x_snc_sphall_time_slot</name>
+    <sequence>1</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_slot_available</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booked</choice>
+    <element>availability</element>
+    <label>Booked</label>
+    <name>x_snc_sphall_time_slot</name>
+    <sequence>2</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_slot_booked</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>blocked</choice>
+    <element>availability</element>
+    <label>Blocked (Maintenance)</label>
+    <name>x_snc_sphall_time_slot</name>
+    <sequence>3</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_slot_blocked</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+
+  <!-- Booking Reference -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Booking</column_label>
+    <comments>Link to the booking that reserved this slot (null if available)</comments>
+    <element>booking</element>
+    <internal_type>reference</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_time_slot</name>
+    <reference>x_snc_sphall_booking</reference>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_slot_booking</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Label (display) -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Slot Label</column_label>
+    <comments>Display label e.g. "09:00 AM - 10:00 AM"</comments>
+    <element>slot_label</element>
+    <internal_type>string</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>50</max_length>
+    <name>x_snc_sphall_time_slot</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_slot_label</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+<sys_db_object action="INSERT_OR_UPDATE">
+    <access>public</access>
+    <label>Notification Log</label>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_db_object</sys_class_name>
+    <sys_id>sphall_table_notification_001</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_db_object>
+
+  <!-- Recipient -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Recipient</column_label>
+    <element>recipient</element>
+    <internal_type>reference</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_notification</name>
+    <reference>sys_user</reference>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_recipient</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Booking Reference -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Related Booking</column_label>
+    <element>booking</element>
+    <internal_type>reference</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_notification</name>
+    <reference>x_snc_sphall_booking</reference>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_booking</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Message -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Message</column_label>
+    <element>message</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>2000</max_length>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_message</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Notification Type -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <choice>1</choice>
+    <column_label>Notification Type</column_label>
+    <element>notification_type</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>30</max_length>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_type</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_created</choice>
+    <element>notification_type</element>
+    <label>Booking Created</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>1</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_created</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_approved</choice>
+    <element>notification_type</element>
+    <label>Booking Approved</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>2</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_approved</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_rejected</choice>
+    <element>notification_type</element>
+    <label>Booking Rejected</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>3</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_rejected</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_cancelled</choice>
+    <element>notification_type</element>
+    <label>Booking Cancelled</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>4</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_cancelled</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_reminder</choice>
+    <element>notification_type</element>
+    <label>Booking Reminder</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>5</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_reminder</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_reminder_10m</choice>
+    <element>notification_type</element>
+    <label>10m Reminder</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>6</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_reminder_10m</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+
+  <!-- Status -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <choice>1</choice>
+    <column_label>Status</column_label>
+    <default_value>sent</default_value>
+    <element>status</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>20</max_length>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_status</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>sent</choice>
+    <element>status</element>
+    <label>Sent</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>1</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_status_sent</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>failed</choice>
+    <element>status</element>
+    <label>Failed</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>2</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_status_failed</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+
+  <!-- Sent Time -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Sent Time</column_label>
+    <element>sent_time</element>
+    <internal_type>glide_date_time</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_sent_time</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Email Address (denormalized for audit) -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Email Address</column_label>
+    <element>email_address</element>
+    <internal_type>email</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>100</max_length>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_email</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+</unload>

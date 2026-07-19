@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  TABLE: x_snc_sphall_notification
+  Application: Sports Hall Booking System (x_snc_sphall)
+  Description: Notification audit log for all outbound messages
+  ============================================================
+-->
+<unload log_date="2024-01-01 00:00:00">
+
+  <sys_update_set action="INSERT_OR_UPDATE">
+    <application>Sports Hall Booking System</application>
+    <description>Notification Log table definition</description>
+    <name>SPHALL Phase 1 - Notification Table</name>
+    <state>loaded</state>
+    <sys_class_name>sys_update_set</sys_class_name>
+    <sys_id>sphall_update_set_table_notif</sys_id>
+  </sys_update_set>
+
+  <sys_db_object action="INSERT_OR_UPDATE">
+    <access>public</access>
+    <label>Notification Log</label>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_db_object</sys_class_name>
+    <sys_id>sphall_table_notification_001</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_db_object>
+
+  <!-- Recipient -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Recipient</column_label>
+    <element>recipient</element>
+    <internal_type>reference</internal_type>
+    <mandatory>true</mandatory>
+    <name>x_snc_sphall_notification</name>
+    <reference>sys_user</reference>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_recipient</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Booking Reference -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Related Booking</column_label>
+    <element>booking</element>
+    <internal_type>reference</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_notification</name>
+    <reference>x_snc_sphall_booking</reference>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_booking</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Message -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Message</column_label>
+    <element>message</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>2000</max_length>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_message</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Notification Type -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <choice>1</choice>
+    <column_label>Notification Type</column_label>
+    <element>notification_type</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>30</max_length>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_type</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_created</choice>
+    <element>notification_type</element>
+    <label>Booking Created</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>1</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_created</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_approved</choice>
+    <element>notification_type</element>
+    <label>Booking Approved</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>2</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_approved</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_rejected</choice>
+    <element>notification_type</element>
+    <label>Booking Rejected</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>3</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_rejected</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_cancelled</choice>
+    <element>notification_type</element>
+    <label>Booking Cancelled</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>4</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_cancelled</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_reminder</choice>
+    <element>notification_type</element>
+    <label>Booking Reminder</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>5</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_reminder</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>booking_reminder_10m</choice>
+    <element>notification_type</element>
+    <label>10m Reminder</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>6</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_reminder_10m</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+
+  <!-- Status -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <choice>1</choice>
+    <column_label>Status</column_label>
+    <default_value>sent</default_value>
+    <element>status</element>
+    <internal_type>string</internal_type>
+    <mandatory>true</mandatory>
+    <max_length>20</max_length>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_status</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>sent</choice>
+    <element>status</element>
+    <label>Sent</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>1</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_status_sent</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+  <sys_choice action="INSERT_OR_UPDATE">
+    <choice>failed</choice>
+    <element>status</element>
+    <label>Failed</label>
+    <name>x_snc_sphall_notification</name>
+    <sequence>2</sequence>
+    <sys_class_name>sys_choice</sys_class_name>
+    <sys_id>sphall_choice_notif_status_failed</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+  </sys_choice>
+
+  <!-- Sent Time -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Sent Time</column_label>
+    <element>sent_time</element>
+    <internal_type>glide_date_time</internal_type>
+    <mandatory>false</mandatory>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_sent_time</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+  <!-- Email Address (denormalized for audit) -->
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <column_label>Email Address</column_label>
+    <element>email_address</element>
+    <internal_type>email</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>100</max_length>
+    <name>x_snc_sphall_notification</name>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_id>sphall_field_notif_email</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_dictionary>
+
+</unload>

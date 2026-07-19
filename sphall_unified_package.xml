@@ -1,0 +1,938 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  UNIFIED CONFIGURATION PACKAGE: Sports Hall Booking System
+  Application: x_snc_sphall
+  Description: Unified installation XML containing all:
+               1. System Properties (16 records)
+               2. Access Control Lists (13 records)
+               3. Reports (6 records)
+               4. Portal, Theme, Header/Footer & 9 Pages Layout
+  ============================================================
+  To Install: 
+  1. Navigate to any list in ServiceNow (e.g. sys_properties.list)
+  2. Right-click any column header and select "Import XML"
+  3. Upload this file. All configurations will be installed.
+  ============================================================
+-->
+<unload log_date="2024-01-01 00:00:00">
+
+  <!-- ==================== SECTION 1: SYSTEM PROPERTIES ==================== -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Prefix for auto-generated booking numbers (e.g. SHB = SHB1001, SHB1002...)</description>
+    <name>x_snc_sphall.booking.prefix</name>
+    <type>string</type>
+    <value>SHB</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_prefix</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Starting number for auto-generated booking numbers</description>
+    <name>x_snc_sphall.booking.start_number</name>
+    <type>integer</type>
+    <value>1000</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_start_num</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Minimum hours before booking start time that cancellation is allowed (default: 2)</description>
+    <name>x_snc_sphall.cancellation.hours</name>
+    <type>integer</type>
+    <value>2</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_cancel_hours</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Maximum number of days in advance a user can make a booking (default: 90)</description>
+    <name>x_snc_sphall.max.days.ahead</name>
+    <type>integer</type>
+    <value>90</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_max_days</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Number of future days to generate time slots for (default: 30)</description>
+    <name>x_snc_sphall.slot.generation.days</name>
+    <type>integer</type>
+    <value>30</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_slot_days</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Hall operating hours start (24h format, e.g. 6 = 6:00 AM)</description>
+    <name>x_snc_sphall.operating.start.hour</name>
+    <type>integer</type>
+    <value>6</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_start_hr</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Hall operating hours end (24h format, e.g. 22 = 10:00 PM)</description>
+    <name>x_snc_sphall.operating.end.hour</name>
+    <type>integer</type>
+    <value>22</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_end_hr</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>From email address for all Sports Hall notifications</description>
+    <name>x_snc_sphall.notification.from_email</name>
+    <type>string</type>
+    <value>noreply-sportshall@yourcompany.com</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_from_email</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Display name for all Sports Hall notification emails</description>
+    <name>x_snc_sphall.notification.from_name</name>
+    <type>string</type>
+    <value>Sports Hall Booking System</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_from_name</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Master toggle to enable/disable all email notifications (true/false)</description>
+    <name>x_snc_sphall.notification.enabled</name>
+    <type>true_false</type>
+    <value>true</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_notif_enabled</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Optional announcement text shown on the Sports Hall portal home page (leave blank to hide)</description>
+    <name>x_snc_sphall.portal.announcement</name>
+    <type>string</type>
+    <value></value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_announce</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Number of halls to show per page in the hall listing widget (default: 9)</description>
+    <name>x_snc_sphall.listing.page_size</name>
+    <type>integer</type>
+    <value>9</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_page_size</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Default image URL shown for halls that don't have an image set</description>
+    <name>x_snc_sphall.default.hall.image</name>
+    <type>string</type>
+    <value>https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800&amp;q=80</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_default_img</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Enable automatic time slot generation by the daily cleanup job (true/false)</description>
+    <name>x_snc_sphall.slot.auto_generate</name>
+    <type>true_false</type>
+    <value>true</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_auto_gen</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Remove time slot records older than this many days (default: 31)</description>
+    <name>x_snc_sphall.cleanup.slot.days</name>
+    <type>integer</type>
+    <value>31</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_cleanup_days</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+
+  <!-- ==================== SECTION 2: ACCESS CONTROL LISTS (ACLs) ==================== -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Allow any authenticated sphall user to read hall records</description>
+    <name>x_snc_sphall_hall</name>
+    <operation>read</operation>
+    <role>x_snc_sphall_user</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_hall_read</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admins can create hall records</description>
+    <name>x_snc_sphall_hall</name>
+    <operation>create</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_hall_create</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admins can update hall records</description>
+    <name>x_snc_sphall_hall</name>
+    <operation>write</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_hall_write</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admins can delete hall records</description>
+    <name>x_snc_sphall_hall</name>
+    <operation>delete</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_hall_delete</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Users can read own bookings; admin/manager can read all</description>
+    <name>x_snc_sphall_booking</name>
+    <operation>read</operation>
+    <role>x_snc_sphall_user</role>
+    <script>answer = gs.hasRole('x_snc_sphall_admin') || gs.hasRole('x_snc_sphall_manager') || current.requested_by == gs.getUserID();</script>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_booking_read</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Any sphall user can create bookings</description>
+    <name>x_snc_sphall_booking</name>
+    <operation>create</operation>
+    <role>x_snc_sphall_user</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_booking_create</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Users can update own bookings; admin/manager can update any</description>
+    <name>x_snc_sphall_booking</name>
+    <operation>write</operation>
+    <role>x_snc_sphall_user</role>
+    <script>answer = gs.hasRole('x_snc_sphall_admin') || gs.hasRole('x_snc_sphall_manager') || current.requested_by == gs.getUserID();</script>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_booking_write</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admin/manager can directly change booking status field</description>
+    <name>x_snc_sphall_booking.status</name>
+    <operation>write</operation>
+    <role>x_snc_sphall_manager</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_booking_status_write</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>field</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admins can hard-delete booking records</description>
+    <name>x_snc_sphall_booking</name>
+    <operation>delete</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_booking_delete</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Any sphall user can read time slots</description>
+    <name>x_snc_sphall_time_slot</name>
+    <operation>read</operation>
+    <role>x_snc_sphall_user</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_slot_read</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admin can directly manage time slots</description>
+    <name>x_snc_sphall_time_slot</name>
+    <operation>write</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_slot_write</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admin and manager can view notification logs</description>
+    <name>x_snc_sphall_notification</name>
+    <operation>read</operation>
+    <role>x_snc_sphall_manager</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_notif_read</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Notification records are system-managed</description>
+    <name>x_snc_sphall_notification</name>
+    <operation>write</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_notif_write</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+
+  <!-- ==================== SECTION 3: REPORTS ==================== -->
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Bookings per Sports Hall</title>
+    <table>x_snc_sphall_booking</table>
+    <type>bar</type>
+    <field>sports_hall</field>
+    <group_by>sports_hall</group_by>
+    <aggregate>COUNT</aggregate>
+    <description>Total number of bookings grouped by sports hall.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_per_hall</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <chart_size>large</chart_size>
+    <is_published>true</is_published>
+    <show_empty_values>false</show_empty_values>
+  </sys_report>
+
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Monthly Booking Trend</title>
+    <table>x_snc_sphall_booking</table>
+    <type>line</type>
+    <field>requested_on</field>
+    <group_by>requested_on</group_by>
+    <aggregate>COUNT</aggregate>
+    <trend_field>requested_on</trend_field>
+    <trend>monthly</trend>
+    <description>Monthly booking volume trend over time.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_monthly_trend</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <chart_size>large</chart_size>
+    <is_published>true</is_published>
+  </sys_report>
+
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Pending Booking Requests</title>
+    <table>x_snc_sphall_booking</table>
+    <type>list</type>
+    <filter>status=pending</filter>
+    <field>number,requested_by,sports_hall,booking_date,start_time,end_time,purpose,requested_on</field>
+    <order_by>requested_on</order_by>
+    <description>List of all pending booking requests awaiting manager approval.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_pending</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <is_published>true</is_published>
+  </sys_report>
+
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Cancelled Bookings</title>
+    <table>x_snc_sphall_booking</table>
+    <type>list</type>
+    <filter>status=cancelled</filter>
+    <field>number,requested_by,sports_hall,booking_date,cancellation_reason,requested_on</field>
+    <order_by_desc>requested_on</order_by_desc>
+    <description>History of all cancelled bookings.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_cancelled</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <is_published>true</is_published>
+  </sys_report>
+
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Most Popular Sports Halls</title>
+    <table>x_snc_sphall_booking</table>
+    <type>pie</type>
+    <field>sports_hall</field>
+    <group_by>sports_hall</group_by>
+    <aggregate>COUNT</aggregate>
+    <filter>status=IN=approved,completed</filter>
+    <description>Pie chart showing share of approved bookings per sports hall.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_popular_halls</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <chart_size>medium</chart_size>
+    <is_published>true</is_published>
+    <show_empty_values>false</show_empty_values>
+  </sys_report>
+
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Booking Status Breakdown</title>
+    <table>x_snc_sphall_booking</table>
+    <type>donut</type>
+    <field>status</field>
+    <group_by>status</group_by>
+    <aggregate>COUNT</aggregate>
+    <description>Donut chart of all bookings broken down by status.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_status_breakdown</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <chart_size>medium</chart_size>
+    <is_published>true</is_published>
+  </sys_report>
+
+
+  <!-- ==================== SECTION 4: PORTAL, THEME & PAGES LAYOUT ==================== -->
+  <sp_page action="INSERT_OR_UPDATE">
+    <id>sphall_home</id>
+    <title>Sports Hall Home</title>
+    <public>false</public>
+    <short_description>Sports Hall Booking System home page</short_description>
+    <sys_class_name>sp_page</sys_class_name>
+    <sys_id>sphall_page_home</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_page>
+
+  <sp_container action="INSERT_OR_UPDATE">
+    <page display_value="Sports Hall Home">sphall_page_home</page>
+    <order>100</order>
+    <sys_class_name>sp_container</sys_class_name>
+    <sys_id>sphall_cont_home</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <width>12</width>
+  </sp_container>
+
+  <sp_row action="INSERT_OR_UPDATE">
+    <container display_value="sphall_cont_home">sphall_cont_home</container>
+    <order>100</order>
+    <sys_class_name>sp_row</sys_class_name>
+    <sys_id>sphall_row_home</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_row>
+
+  <sp_column action="INSERT_OR_UPDATE">
+    <row display_value="sphall_row_home">sphall_row_home</row>
+    <order>100</order>
+    <size_md>12</size_md>
+    <size_sm>12</size_sm>
+    <sys_class_name>sp_column</sys_class_name>
+    <sys_id>sphall_col_home</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_column>
+
+  <sp_instance action="INSERT_OR_UPDATE">
+    <column display_value="sphall_col_home">sphall_col_home</column>
+    <order>100</order>
+    <widget display_value="Sports Hall Hero Banner">sphall_hero_banner</widget>
+    <sys_class_name>sp_instance</sys_class_name>
+    <sys_id>sphall_inst_hero</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_instance>
+
+  <!-- Browse Halls Page -->
+  <sp_page action="INSERT_OR_UPDATE">
+    <id>sphall_hall_listing</id>
+    <title>Browse Sports Halls</title>
+    <public>false</public>
+    <short_description>Browse and filter all available sports halls</short_description>
+    <sys_class_name>sp_page</sys_class_name>
+    <sys_id>sphall_page_listing</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_page>
+
+  <sp_container action="INSERT_OR_UPDATE">
+    <page>sphall_page_listing</page>
+    <order>100</order>
+    <sys_class_name>sp_container</sys_class_name>
+    <sys_id>sphall_cont_listing</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <width>12</width>
+  </sp_container>
+
+  <sp_row action="INSERT_OR_UPDATE">
+    <container>sphall_cont_listing</container>
+    <order>100</order>
+    <sys_class_name>sp_row</sys_class_name>
+    <sys_id>sphall_row_listing</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_row>
+
+  <sp_column action="INSERT_OR_UPDATE">
+    <row>sphall_row_listing</row>
+    <order>100</order>
+    <size_md>12</size_md>
+    <sys_class_name>sp_column</sys_class_name>
+    <sys_id>sphall_col_listing</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_column>
+
+  <sp_instance action="INSERT_OR_UPDATE">
+    <column>sphall_col_listing</column>
+    <order>100</order>
+    <widget>sphall_hall_listing</widget>
+    <sys_class_name>sp_instance</sys_class_name>
+    <sys_id>sphall_inst_listing</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_instance>
+
+  <!-- Hall Detail Page -->
+  <sp_page action="INSERT_OR_UPDATE">
+    <id>sphall_hall_detail</id>
+    <title>Hall Details</title>
+    <public>false</public>
+    <short_description>Full details, availability calendar, and booking for a sports hall</short_description>
+    <sys_class_name>sp_page</sys_class_name>
+    <sys_id>sphall_page_detail</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_page>
+
+  <sp_container action="INSERT_OR_UPDATE">
+    <page>sphall_page_detail</page>
+    <order>100</order>
+    <sys_class_name>sp_container</sys_class_name>
+    <sys_id>sphall_cont_detail</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <width>12</width>
+  </sp_container>
+
+  <sp_row action="INSERT_OR_UPDATE">
+    <container>sphall_cont_detail</container>
+    <order>100</order>
+    <sys_class_name>sp_row</sys_class_name>
+    <sys_id>sphall_row_detail</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_row>
+
+  <sp_column action="INSERT_OR_UPDATE">
+    <row>sphall_row_detail</row>
+    <order>100</order>
+    <size_md>12</size_md>
+    <sys_class_name>sp_column</sys_class_name>
+    <sys_id>sphall_col_detail</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_column>
+
+  <sp_instance action="INSERT_OR_UPDATE">
+    <column>sphall_col_detail</column>
+    <order>100</order>
+    <widget>sphall_hall_detail</widget>
+    <sys_class_name>sp_instance</sys_class_name>
+    <sys_id>sphall_inst_detail</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_instance>
+
+  <!-- Booking Form Page -->
+  <sp_page action="INSERT_OR_UPDATE">
+    <id>sphall_booking</id>
+    <title>Book a Sports Hall</title>
+    <public>false</public>
+    <short_description>Submit a sports hall booking request</short_description>
+    <sys_class_name>sp_page</sys_class_name>
+    <sys_id>sphall_page_booking</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_page>
+
+  <sp_container action="INSERT_OR_UPDATE">
+    <page>sphall_page_booking</page>
+    <order>100</order>
+    <sys_class_name>sp_container</sys_class_name>
+    <sys_id>sphall_cont_booking</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <width>12</width>
+  </sp_container>
+
+  <sp_row action="INSERT_OR_UPDATE">
+    <container>sphall_cont_booking</container>
+    <order>100</order>
+    <sys_class_name>sp_row</sys_class_name>
+    <sys_id>sphall_row_booking</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_row>
+
+  <sp_column action="INSERT_OR_UPDATE">
+    <row>sphall_row_booking</row>
+    <order>100</order>
+    <size_md>12</size_md>
+    <sys_class_name>sp_column</sys_class_name>
+    <sys_id>sphall_col_booking</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_column>
+
+  <sp_instance action="INSERT_OR_UPDATE">
+    <column>sphall_col_booking</column>
+    <order>100</order>
+    <widget>sphall_booking_form</widget>
+    <sys_class_name>sp_instance</sys_class_name>
+    <sys_id>sphall_inst_booking</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_instance>
+
+  <!-- My Bookings Page -->
+  <sp_page action="INSERT_OR_UPDATE">
+    <id>sphall_my_bookings</id>
+    <title>My Bookings</title>
+    <public>false</public>
+    <short_description>View and manage your booking history</short_description>
+    <sys_class_name>sp_page</sys_class_name>
+    <sys_id>sphall_page_my_bookings</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_page>
+
+  <sp_container action="INSERT_OR_UPDATE">
+    <page>sphall_page_my_bookings</page>
+    <order>100</order>
+    <sys_class_name>sp_container</sys_class_name>
+    <sys_id>sphall_cont_mybookings</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <width>12</width>
+  </sp_container>
+
+  <sp_row action="INSERT_OR_UPDATE">
+    <container>sphall_cont_mybookings</container>
+    <order>100</order>
+    <sys_class_name>sp_row</sys_class_name>
+    <sys_id>sphall_row_mybookings</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_row>
+
+  <sp_column action="INSERT_OR_UPDATE">
+    <row>sphall_row_mybookings</row>
+    <order>100</order>
+    <size_md>12</size_md>
+    <sys_class_name>sp_column</sys_class_name>
+    <sys_id>sphall_col_mybookings</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_column>
+
+  <sp_instance action="INSERT_OR_UPDATE">
+    <column>sphall_col_mybookings</column>
+    <order>100</order>
+    <widget>sphall_my_bookings</widget>
+    <sys_class_name>sp_instance</sys_class_name>
+    <sys_id>sphall_inst_mybookings</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_instance>
+
+  <!-- Admin Dashboard Page -->
+  <sp_page action="INSERT_OR_UPDATE">
+    <id>sphall_admin</id>
+    <title>Admin Dashboard</title>
+    <public>false</public>
+    <short_description>Sports Hall admin analytics and approval management</short_description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sp_page</sys_class_name>
+    <sys_id>sphall_page_admin</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_page>
+
+  <sp_container action="INSERT_OR_UPDATE">
+    <page>sphall_page_admin</page>
+    <order>100</order>
+    <sys_class_name>sp_container</sys_class_name>
+    <sys_id>sphall_cont_admin</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <width>12</width>
+  </sp_container>
+
+  <sp_row action="INSERT_OR_UPDATE">
+    <container>sphall_cont_admin</container>
+    <order>100</order>
+    <sys_class_name>sp_row</sys_class_name>
+    <sys_id>sphall_row_admin</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_row>
+
+  <sp_column action="INSERT_OR_UPDATE">
+    <row>sphall_row_admin</row>
+    <order>100</order>
+    <size_md>12</size_md>
+    <sys_class_name>sp_column</sys_class_name>
+    <sys_id>sphall_col_admin</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_column>
+
+  <sp_instance action="INSERT_OR_UPDATE">
+    <column>sphall_col_admin</column>
+    <order>100</order>
+    <widget>sphall_admin_stats</widget>
+    <sys_class_name>sp_instance</sys_class_name>
+    <sys_id>sphall_inst_admin</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_instance>
+
+  <!-- Notifications Page -->
+  <sp_page action="INSERT_OR_UPDATE">
+    <id>sphall_notifications</id>
+    <title>Notifications</title>
+    <public>false</public>
+    <short_description>View your booking notification history</short_description>
+    <sys_class_name>sp_page</sys_class_name>
+    <sys_id>sphall_page_notif</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_page>
+
+  <sp_container action="INSERT_OR_UPDATE">
+    <page>sphall_page_notif</page>
+    <order>100</order>
+    <sys_class_name>sp_container</sys_class_name>
+    <sys_id>sphall_cont_notif</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <width>12</width>
+  </sp_container>
+
+  <sp_row action="INSERT_OR_UPDATE">
+    <container>sphall_cont_notif</container>
+    <order>100</order>
+    <sys_class_name>sp_row</sys_class_name>
+    <sys_id>sphall_row_notif</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_row>
+
+  <sp_column action="INSERT_OR_UPDATE">
+    <row>sphall_cont_notif</row>
+    <order>100</order>
+    <size_md>12</size_md>
+    <sys_class_name>sp_column</sys_class_name>
+    <sys_id>sphall_col_notif</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_column>
+
+  <sp_instance action="INSERT_OR_UPDATE">
+    <column>sphall_col_notif</column>
+    <order>100</order>
+    <widget>sphall_notification_history</widget>
+    <sys_class_name>sp_instance</sys_class_name>
+    <sys_id>sphall_inst_notif</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_instance>
+
+  <!-- Hall Management Page -->
+  <sp_page action="INSERT_OR_UPDATE">
+    <id>sphall_hall_management</id>
+    <title>Hall Management</title>
+    <public>false</public>
+    <short_description>Admin interface to manage sports halls</short_description>
+    <roles>x_snc_sphall_admin</roles>
+    <sys_class_name>sp_page</sys_class_name>
+    <sys_id>sphall_page_hall_management</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_page>
+
+  <sp_container action="INSERT_OR_UPDATE">
+    <page>sphall_page_hall_management</page>
+    <order>100</order>
+    <sys_class_name>sp_container</sys_class_name>
+    <sys_id>sphall_cont_hall_management</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <width>12</width>
+  </sp_container>
+
+  <sp_row action="INSERT_OR_UPDATE">
+    <container>sphall_cont_hall_management</container>
+    <order>100</order>
+    <sys_class_name>sp_row</sys_class_name>
+    <sys_id>sphall_row_hall_management</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_row>
+
+  <sp_column action="INSERT_OR_UPDATE">
+    <row>sphall_row_hall_management</row>
+    <order>100</order>
+    <size_md>12</size_md>
+    <sys_class_name>sp_column</sys_class_name>
+    <sys_id>sphall_col_hall_management</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_column>
+
+  <sp_instance action="INSERT_OR_UPDATE">
+    <column>sphall_col_hall_management</column>
+    <order>100</order>
+    <widget>sphall_hall_management</widget>
+    <sys_class_name>sp_instance</sys_class_name>
+    <sys_id>sphall_inst_hall_management</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_instance>
+
+  <!-- Booking Detail Page -->
+  <sp_page action="INSERT_OR_UPDATE">
+    <id>sphall_booking_detail</id>
+    <title>Booking Details</title>
+    <public>false</public>
+    <short_description>View status history and details for a single booking</short_description>
+    <sys_class_name>sp_page</sys_class_name>
+    <sys_id>sphall_page_booking_detail</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_page>
+
+  <sp_container action="INSERT_OR_UPDATE">
+    <page>sphall_page_booking_detail</page>
+    <order>100</order>
+    <sys_class_name>sp_container</sys_class_name>
+    <sys_id>sphall_cont_booking_detail</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <width>12</width>
+  </sp_container>
+
+  <sp_row action="INSERT_OR_UPDATE">
+    <container>sphall_cont_booking_detail</container>
+    <order>100</order>
+    <sys_class_name>sp_row</sys_class_name>
+    <sys_id>sphall_row_booking_detail</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_row>
+
+  <sp_column action="INSERT_OR_UPDATE">
+    <row>sphall_row_booking_detail</row>
+    <order>100</order>
+    <size_md>12</size_md>
+    <sys_class_name>sp_column</sys_class_name>
+    <sys_id>sphall_col_booking_detail</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_column>
+
+  <sp_instance action="INSERT_OR_UPDATE">
+    <column>sphall_col_booking_detail</column>
+    <order>100</order>
+    <widget>sphall_booking_detail</widget>
+    <sys_class_name>sp_instance</sys_class_name>
+    <sys_id>sphall_inst_booking_detail</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_instance>
+
+  <!-- Portal Definition -->
+  <sp_portal action="INSERT_OR_UPDATE">
+    <default_page display_value="Sports Hall Home">sphall_page_home</default_page>
+    <homepage display_value="Sports Hall Home">sphall_page_home</homepage>
+    <login_page/>
+    <sp_404_page/>
+    <title>Sports Hall Portal</title>
+    <url_suffix>sphall</url_suffix>
+    <sys_class_name>sp_portal</sys_class_name>
+    <sys_id>sphall_portal</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_portal>
+
+  <sp_header_footer action="INSERT_OR_UPDATE">
+    <portal display_value="Sports Hall Portal">sphall_portal</portal>
+    <sys_class_name>sp_header_footer</sys_class_name>
+    <sys_id>sphall_hdr_ftr</sys_id>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sp_header_footer>
+
+</unload>

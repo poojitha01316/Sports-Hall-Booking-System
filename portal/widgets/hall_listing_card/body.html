@@ -1,0 +1,420 @@
+<!--
+  ============================================================
+  WIDGET: Hall Listing Card (sphall_hall_listing)
+  Page: Hall Listing Page
+  Description: Filterable, searchable card grid of all halls.
+               Supports filter by type, status, search query.
+  ============================================================
+-->
+
+<div class="sphall-listing-widget">
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <section class="listing-header">
+    <div class="container">
+      <nav class="sphall-breadcrumb" aria-label="breadcrumb">
+        <a href="?id=sphall_home">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Sports Halls</span>
+      </nav>
+      <div class="sphall-flex-between listing-title-row">
+        <div>
+          <h1 class="sphall-h2 sphall-display">Browse Sports Halls</h1>
+          <p class="sphall-lead">Discover and book the perfect facility for your needs</p>
+        </div>
+        <div class="listing-count-badge" id="hall-count-badge">
+          <strong>{{c.filteredHalls.length}}</strong>
+          <span> halls found</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FILTERS & SEARCH ==================== -->
+  <section class="listing-controls">
+    <div class="container">
+      <div class="listing-controls-inner">
+
+        <!-- Search -->
+        <div class="listing-search-wrap">
+          <svg class="listing-search-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input
+            type="text"
+            class="sphall-input listing-search-input"
+            id="listing-search"
+            placeholder="Search halls..."
+            ng-model="c.filters.search"
+            ng-change="c.applyFilters()"
+            aria-label="Search halls"
+          />
+          <button
+            class="listing-search-clear"
+            ng-show="c.filters.search"
+            ng-click="c.clearSearch()"
+            aria-label="Clear search"
+          >×</button>
+        </div>
+
+        <!-- Type Filter -->
+        <div class="listing-filter-group">
+          <label class="sphall-label">Hall Type</label>
+          <select
+            class="sphall-select listing-filter-select"
+            id="filter-hall-type"
+            ng-model="c.filters.type"
+            ng-change="c.applyFilters()"
+            aria-label="Filter by hall type"
+          >
+            <option value="">All Types</option>
+            <option ng-repeat="type in c.data.hallTypes" value="{{type.value}}">{{type.label}}</option>
+          </select>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="listing-filter-group">
+          <label class="sphall-label">Availability</label>
+          <select
+            class="sphall-select listing-filter-select"
+            id="filter-status"
+            ng-model="c.filters.status"
+            ng-change="c.applyFilters()"
+            aria-label="Filter by availability"
+          >
+            <option value="">All</option>
+            <option value="active">Available</option>
+            <option value="maintenance">Under Maintenance</option>
+          </select>
+        </div>
+
+        <!-- Sort -->
+        <div class="listing-filter-group">
+          <label class="sphall-label">Sort By</label>
+          <select
+            class="sphall-select listing-filter-select"
+            id="filter-sort"
+            ng-model="c.filters.sort"
+            ng-change="c.applyFilters()"
+          >
+            <option value="name">Name A-Z</option>
+            <option value="capacity_asc">Capacity ↑</option>
+            <option value="capacity_desc">Capacity ↓</option>
+            <option value="rate_asc">Price ↑</option>
+            <option value="rate_desc">Price ↓</option>
+          </select>
+        </div>
+
+        <!-- Reset -->
+        <button class="btn-sphall btn-sphall-outline btn-sphall-sm" ng-click="c.resetFilters()" id="reset-filters-btn">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Type Chip Filters -->
+      <div class="sphall-filter-chips">
+        <button
+          class="sphall-chip"
+          ng-class="{'active': c.filters.type === ''}"
+          ng-click="c.setTypeFilter('')"
+          id="chip-all"
+        >All</button>
+        <button
+          class="sphall-chip"
+          ng-repeat="type in c.data.hallTypes"
+          ng-class="{'active': c.filters.type === type.value}"
+          ng-click="c.setTypeFilter(type.value)"
+          id="chip-{{type.value}}"
+        >{{type.icon}} {{type.label}}</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HALL GRID ==================== -->
+  <section class="sphall-section listing-grid-section">
+    <div class="container">
+
+      <!-- Loading -->
+      <div class="sphall-grid-3" ng-if="c.data.loading">
+        <div class="sphall-hall-card" ng-repeat="i in [1,2,3,4,5,6]">
+          <div class="sphall-skeleton" style="height:200px"></div>
+          <div class="p-3">
+            <div class="sphall-skeleton mb-2" style="height:22px;width:65%"></div>
+            <div class="sphall-skeleton mb-3" style="height:14px;width:90%"></div>
+            <div class="sphall-skeleton" style="height:36px;width:40%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="sphall-empty" ng-if="!c.data.loading && c.filteredHalls.length === 0">
+        <div class="sphall-empty-icon">🏟️</div>
+        <h3 class="sphall-h3">No halls found</h3>
+        <p class="sphall-lead">Try adjusting your search or filters</p>
+        <button class="btn-sphall btn-sphall-primary" ng-click="c.resetFilters()">Clear Filters</button>
+      </div>
+
+      <!-- Hall Cards Grid -->
+      <div class="sphall-grid-3" ng-if="!c.data.loading && c.filteredHalls.length > 0">
+        <div
+          class="sphall-hall-card animate-fadeInUp"
+          ng-repeat="hall in c.pagedHalls"
+          ng-style="{'animation-delay': ($index * 0.08) + 's'}"
+          role="article"
+          aria-label="{{hall.hall_name}}"
+          id="hall-card-{{hall.sys_id}}"
+        >
+          <!-- Image -->
+          <div class="sphall-hall-img-wrap">
+            <img
+              ng-src="{{hall.image_url || c.data.defaultImage}}"
+              alt="{{hall.hall_name}}"
+              class="sphall-hall-img"
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800'"
+            />
+            <div class="sphall-hall-img-overlay">
+              <span class="badge-sphall" ng-class="c.getStatusBadge(hall.status)">
+                ● {{c.getStatusLabel(hall.status)}}
+              </span>
+            </div>
+            <!-- Type badge -->
+            <div class="hall-type-overlay">
+              <span class="hall-type-badge">{{c.getHallTypeIcon(hall.hall_type)}} {{c.getHallTypeLabel(hall.hall_type)}}</span>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="sphall-hall-body">
+            <h2 class="sphall-h4 hall-name">{{hall.hall_name}}</h2>
+
+            <!-- Meta row -->
+            <div class="sphall-hall-meta">
+              <span class="sphall-hall-meta-item" title="Capacity">
+                👥 <strong>{{hall.capacity}}</strong> capacity
+              </span>
+              <span class="sphall-hall-meta-item" title="Location">
+                📍 {{c.truncate(hall.location, 28)}}
+              </span>
+            </div>
+
+            <!-- Amenities -->
+            <div class="hall-amenities" ng-if="hall.amenitiesList.length > 0">
+              <span
+                class="sphall-amenity-tag"
+                ng-repeat="amenity in hall.amenitiesList | limitTo:3"
+              >{{amenity}}</span>
+              <span class="sphall-amenity-tag more-tag" ng-if="hall.amenitiesList.length > 3">
+                +{{hall.amenitiesList.length - 3}} more
+              </span>
+            </div>
+
+            <!-- Rate + Actions -->
+            <div class="hall-footer">
+              <div class="hall-rate">
+                <span ng-if="hall.hourly_rate > 0">
+                  <strong class="rate-value">${{hall.hourly_rate}}</strong>
+                  <span class="rate-unit">/hour</span>
+                </span>
+                <span ng-if="hall.hourly_rate == 0" class="rate-free">Free</span>
+                <span class="hall-approval-badge" ng-if="hall.requires_approval" title="Requires manager approval">
+                  ⏳ Approval required
+                </span>
+              </div>
+
+              <div class="hall-actions">
+                <a
+                  ng-href="?id=sphall_hall_detail&amp;hallId={{hall.sys_id}}"
+                  class="btn-sphall btn-sphall-outline btn-sphall-sm"
+                  id="detail-btn-{{hall.sys_id}}"
+                  aria-label="View details for {{hall.hall_name}}"
+                >Details</a>
+
+                <a
+                  ng-href="?id=sphall_booking&amp;hallId={{hall.sys_id}}"
+                  class="btn-sphall btn-sphall-primary btn-sphall-sm"
+                  ng-if="hall.status === 'active'"
+                  id="book-btn-{{hall.sys_id}}"
+                  aria-label="Book {{hall.hall_name}}"
+                >Book Now →</a>
+
+                <span
+                  class="btn-sphall btn-sphall-sm listing-unavailable"
+                  ng-if="hall.status !== 'active'"
+                >Unavailable</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGINATION ==================== -->
+      <div class="sphall-pagination" ng-if="c.totalPages > 1" aria-label="Pagination">
+        <button
+          class="sphall-page-btn"
+          ng-click="c.prevPage()"
+          ng-disabled="c.currentPage === 1"
+          aria-label="Previous page"
+        >‹</button>
+
+        <button
+          class="sphall-page-btn"
+          ng-repeat="page in c.pageRange"
+          ng-class="{'active': page === c.currentPage}"
+          ng-click="c.goToPage(page)"
+          id="page-btn-{{page}}"
+          aria-label="Page {{page}}"
+          aria-current="{{page === c.currentPage ? 'page' : 'false'}}"
+        >{{page}}</button>
+
+        <button
+          class="sphall-page-btn"
+          ng-click="c.nextPage()"
+          ng-disabled="c.currentPage === c.totalPages"
+          aria-label="Next page"
+        >›</button>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<style>
+/* ==================== LISTING WIDGET STYLES ==================== */
+.listing-header {
+  background: var(--gradient-hero, linear-gradient(135deg, #0D47A1, #1565C0));
+  padding: 40px 0 60px;
+  color: white;
+  position: relative;
+}
+.listing-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40px;
+  background: var(--bg, #F4F6FB);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.listing-title-row { flex-wrap: wrap; gap: 16px; }
+.listing-header h1, .listing-header p { color: white; }
+.listing-header p { opacity: 0.85; }
+
+.sphall-breadcrumb { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; font-size: 0.875rem; color: rgba(255,255,255,0.7); }
+.sphall-breadcrumb a { color: rgba(255,255,255,0.7); text-decoration: none; }
+.sphall-breadcrumb a:hover { color: white; }
+.breadcrumb-sep { opacity: 0.5; }
+
+.listing-count-badge {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.listing-count-badge strong { font-size: 1.5rem; display: block; }
+
+.listing-controls {
+  background: var(--bg-card, #fff);
+  border-bottom: 1px solid var(--border, #E3E8F0);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.listing-controls-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+.listing-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+.listing-search-icon {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted, #8A9BB5);
+  pointer-events: none;
+}
+.listing-search-input { padding-left: 40px !important; }
+.listing-search-clear {
+  position: absolute;
+  right: 10px; top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.listing-filter-group { min-width: 140px; }
+.listing-filter-select { height: 42px; }
+
+.listing-grid-section { padding-top: 40px; }
+
+.hall-type-overlay {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+}
+.hall-type-badge {
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.hall-name { margin-bottom: 10px; color: var(--text-primary); }
+.hall-amenities { margin-bottom: 12px; }
+.more-tag { background: var(--primary-glow); color: var(--primary); }
+
+.hall-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.hall-actions { display: flex; gap: 8px; }
+.rate-value { font-size: 1.125rem; color: var(--primary); font-weight: 700; }
+.rate-unit  { font-size: 0.8rem; color: var(--text-muted); }
+.rate-free  { font-size: 1rem; color: var(--success); font-weight: 700; }
+
+.hall-approval-badge {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--warning);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.listing-unavailable {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--border);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+@media (max-width: 576px) {
+  .listing-controls-inner { flex-direction: column; }
+  .listing-filter-group { width: 100%; }
+}
+</style>

@@ -1,0 +1,59 @@
+<!--
+  ============================================================
+  WIDGET: Notification History (sphall_notification_history)
+  Description: Compact email notification log for current user.
+  ============================================================
+-->
+<div class="sphall-notif-widget">
+  <div class="container" style="padding-top:32px;padding-bottom:64px">
+
+    <h1 class="sphall-h2 mb-2">🔔 Notification History</h1>
+    <p class="sphall-lead mb-4">Your booking-related email notifications</p>
+
+    <div class="sphall-empty" ng-if="c.data.notifications.length === 0">
+      <div class="sphall-empty-icon">🔕</div>
+      <h3 class="sphall-h3">No notifications yet</h3>
+      <p class="sphall-lead">You'll see emails here once you start making bookings.</p>
+    </div>
+
+    <div class="sphall-card" ng-if="c.data.notifications.length > 0">
+      <div class="notif-item" ng-repeat="n in c.data.notifications" id="notif-{{n.sys_id}}">
+        <div class="notif-icon" ng-class="c.getTypeClass(n.type)">{{c.getTypeIcon(n.type)}}</div>
+        <div class="notif-content">
+          <div class="notif-title">{{c.getTypeLabel(n.type)}}</div>
+          <div class="notif-meta">
+            <span ng-if="n.booking_number">{{n.booking_number}} &nbsp;·&nbsp;</span>
+            {{c.formatDateTime(n.sent_time)}}
+          </div>
+        </div>
+        <span class="notif-status-badge" ng-class="{'sent': n.status === 'sent', 'failed': n.status === 'failed'}">
+          {{n.status === 'sent' ? '✓ Sent' : '✗ Failed'}}
+        </span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+.notif-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+.notif-item:last-child { border: none; }
+.notif-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.notif-icon.created   { background: var(--info-bg);    color: var(--info); }
+.notif-icon.approved  { background: var(--success-bg); color: var(--success); }
+.notif-icon.rejected  { background: var(--danger-bg);  color: var(--danger); }
+.notif-icon.cancelled { background: var(--border);     color: var(--text-muted); }
+.notif-icon.reminder  { background: var(--warning-bg); color: var(--warning); }
+.notif-content { flex: 1; }
+.notif-title { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); }
+.notif-meta  { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+.notif-status-badge { font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.notif-status-badge.sent   { background: var(--success-bg); color: var(--success); }
+.notif-status-badge.failed { background: var(--danger-bg);  color: var(--danger); }
+</style>

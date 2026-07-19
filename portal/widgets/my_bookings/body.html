@@ -1,0 +1,346 @@
+<!--
+  ============================================================
+  WIDGET: My Bookings (sphall_my_bookings)
+  Page: My Bookings Page
+  Description: Shows the current user's booking history with
+               status badges, cancel option, and pagination.
+  ============================================================
+-->
+
+<div class="sphall-my-bookings-widget">
+
+  <!-- Page Header -->
+  <section class="mybookings-header">
+    <div class="container">
+      <div class="sphall-flex-between" style="flex-wrap:wrap;gap:16px">
+        <div>
+          <h1 class="sphall-h2 sphall-display" style="color:white">My Bookings</h1>
+          <p class="sphall-lead" style="color:rgba(255,255,255,0.8)">Track and manage all your booking requests</p>
+        </div>
+        <a href="?id=sphall_booking" class="btn-sphall btn-sphall-ghost" id="new-booking-btn">
+          + New Booking
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container mybookings-container">
+
+    <!-- ==================== STATUS TABS ==================== -->
+    <div class="status-tabs" role="tablist">
+      <button
+        class="status-tab"
+        ng-repeat="tab in c.data.tabs"
+        ng-class="{'active': c.activeTab === tab.value}"
+        ng-click="c.setTab(tab.value)"
+        role="tab"
+        id="tab-{{tab.value}}"
+        aria-selected="{{c.activeTab === tab.value}}"
+      >
+        {{tab.icon}} {{tab.label}}
+        <span class="tab-count" ng-if="tab.count > 0">{{tab.count}}</span>
+      </button>
+    </div>
+
+    <!-- ==================== SEARCH & SORT ==================== -->
+    <div class="mybookings-controls">
+      <div class="listing-search-wrap" style="flex:1;min-width:200px">
+        <svg class="listing-search-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          type="text"
+          class="sphall-input listing-search-input"
+          id="mybookings-search"
+          placeholder="Search bookings..."
+          ng-model="c.search"
+          ng-change="c.applyFilters()"
+          aria-label="Search bookings"
+        />
+      </div>
+
+      <select class="sphall-select" style="width:180px" ng-model="c.sortBy" ng-change="c.applyFilters()" id="mybookings-sort">
+        <option value="date_desc">Newest First</option>
+        <option value="date_asc">Oldest First</option>
+        <option value="hall_name">Hall Name</option>
+      </select>
+    </div>
+
+    <!-- ==================== LOADING ==================== -->
+    <div ng-if="c.data.loading">
+      <div class="sphall-booking-card mb-3" ng-repeat="i in [1,2,3]">
+        <div class="sphall-skeleton" style="width:48px;height:48px;border-radius:12px"></div>
+        <div style="flex:1">
+          <div class="sphall-skeleton mb-2" style="height:18px;width:40%"></div>
+          <div class="sphall-skeleton mb-2" style="height:14px;width:65%"></div>
+          <div class="sphall-skeleton"     style="height:14px;width:35%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EMPTY STATE ==================== -->
+    <div class="sphall-empty" ng-if="!c.data.loading && c.filteredBookings.length === 0">
+      <div class="sphall-empty-icon">📅</div>
+      <h3 class="sphall-h3">No bookings found</h3>
+      <p class="sphall-lead" ng-if="c.activeTab !== 'all'">No {{c.activeTab}} bookings in your history</p>
+      <a href="?id=sphall_booking" class="btn-sphall btn-sphall-primary">
+        Make Your First Booking
+      </a>
+    </div>
+
+    <!-- ==================== BOOKING LIST ==================== -->
+    <div ng-if="!c.data.loading && c.pagedBookings.length > 0">
+      <div
+        class="sphall-booking-card animate-fadeInUp"
+        ng-repeat="booking in c.pagedBookings"
+        ng-style="{'animation-delay': ($index * 0.07) + 's'}"
+        id="booking-card-{{booking.sys_id}}"
+        role="article"
+      >
+        <!-- Icon -->
+        <div class="sphall-booking-icon" ng-class="c.getIconBg(booking.status)">
+          {{c.getHallIcon(booking.hall_type)}}
+        </div>
+
+        <!-- Content -->
+        <div class="booking-card-body">
+          <div class="booking-card-top">
+            <div>
+              <div class="sphall-flex sphall-gap-sm mb-1">
+                <span class="booking-number">{{booking.number}}</span>
+                <span class="badge-sphall" ng-class="c.getStatusBadge(booking.status)">
+                  ● {{c.getStatusLabel(booking.status)}}
+                </span>
+              </div>
+              <h3 class="sphall-h4 booking-hall-name">{{booking.sports_hall_name}}</h3>
+            </div>
+
+            <!-- Actions -->
+            <div class="booking-card-actions">
+              <a
+                ng-href="?id=sphall_booking_detail&amp;bookingId={{booking.sys_id}}"
+                class="btn-sphall btn-sphall-outline btn-sphall-sm"
+                id="view-detail-{{booking.sys_id}}"
+              >View Details</a>
+
+              <button
+                class="btn-sphall btn-sphall-danger btn-sphall-sm"
+                ng-if="c.canCancel(booking)"
+                ng-click="c.confirmCancel(booking)"
+                id="cancel-btn-{{booking.sys_id}}"
+                aria-label="Cancel booking {{booking.number}}"
+              >Cancel</button>
+            </div>
+          </div>
+
+          <!-- Meta Info -->
+          <div class="booking-card-meta">
+            <span class="booking-meta-item">
+              📅 {{c.formatDate(booking.booking_date)}}
+            </span>
+            <span class="booking-meta-sep">•</span>
+            <span class="booking-meta-item">
+              🕐 {{c.formatTime(booking.start_time)}} – {{c.formatTime(booking.end_time)}}
+            </span>
+            <span class="booking-meta-sep">•</span>
+            <span class="booking-meta-item">
+              👥 {{booking.attendees || 'N/A'}} attendees
+            </span>
+          </div>
+
+          <!-- Purpose -->
+          <p class="booking-purpose">{{c.truncate(booking.purpose, 80)}}</p>
+
+          <!-- Rejection reason -->
+          <div class="rejection-notice" ng-if="booking.status === 'rejected' && booking.rejection_reason">
+            <span>⚠️ Reason: {{booking.rejection_reason}}</span>
+          </div>
+
+          <!-- Submitted on -->
+          <div class="booking-submitted">
+            Submitted: {{c.formatDateTime(booking.requested_on)}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGINATION ==================== -->
+    <div class="sphall-pagination" ng-if="c.totalPages > 1">
+      <button class="sphall-page-btn" ng-click="c.prevPage()" ng-disabled="c.currentPage===1">‹</button>
+      <button
+        class="sphall-page-btn"
+        ng-repeat="p in c.pageRange"
+        ng-class="{'active': p===c.currentPage}"
+        ng-click="c.goToPage(p)"
+        id="page-{{p}}"
+      >{{p}}</button>
+      <button class="sphall-page-btn" ng-click="c.nextPage()" ng-disabled="c.currentPage===c.totalPages">›</button>
+    </div>
+
+  </div>
+
+  <!-- ==================== CANCEL CONFIRMATION MODAL ==================== -->
+  <div class="sphall-modal-overlay" ng-if="c.showCancelModal" ng-click="c.closeCancelModal()">
+    <div class="sphall-modal" ng-click="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 class="sphall-h3" id="modal-title">Cancel Booking?</h3>
+      <p class="sphall-lead mt-2">
+        You are about to cancel booking <strong>{{c.cancelTarget.number}}</strong> for
+        <strong>{{c.cancelTarget.sports_hall_name}}</strong> on
+        {{c.formatDate(c.cancelTarget.booking_date)}}.
+      </p>
+
+      <div class="sphall-form-group mt-3">
+        <label class="sphall-label" for="cancel-reason">Reason for cancellation (optional)</label>
+        <textarea
+          class="sphall-textarea"
+          id="cancel-reason"
+          ng-model="c.cancelReason"
+          rows="2"
+          placeholder="Briefly describe why you are cancelling..."
+        ></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-sphall btn-sphall-outline" ng-click="c.closeCancelModal()" id="modal-keep-btn">Keep Booking</button>
+        <button class="btn-sphall btn-sphall-danger" ng-click="c.doCancel()" id="modal-confirm-cancel-btn"
+                ng-disabled="c.data.cancelling">
+          <span ng-if="!c.data.cancelling">✕ Confirm Cancellation</span>
+          <span ng-if="c.data.cancelling">Cancelling...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<style>
+/* ==================== MY BOOKINGS STYLES ==================== */
+.mybookings-header {
+  background: var(--gradient-hero, linear-gradient(135deg, #0D47A1, #1565C0));
+  padding: 40px 0 60px;
+  position: relative;
+}
+.mybookings-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40px;
+  background: var(--bg, #F4F6FB);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.mybookings-container { padding-top: 32px; padding-bottom: 64px; }
+
+/* Status Tabs */
+.status-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0;
+}
+.status-tab {
+  padding: 10px 20px;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-tab:hover { color: var(--primary); background: var(--primary-glow); }
+.status-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.tab-count {
+  background: var(--primary);
+  color: white;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Controls */
+.mybookings-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* Booking Card Enhancements */
+.sphall-booking-card { margin-bottom: 16px; }
+.booking-card-body { flex: 1; min-width: 0; }
+.booking-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.booking-card-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.booking-number { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.05em; font-family: monospace; }
+.booking-hall-name { margin: 0; }
+
+.booking-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.booking-meta-sep { color: var(--border); }
+
+.booking-purpose {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+
+.rejection-notice {
+  padding: 8px 12px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.booking-submitted {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Icon BG variants */
+.icon-bg-pending  { background: var(--warning-bg);  color: var(--warning); }
+.icon-bg-approved { background: var(--success-bg);  color: var(--success); }
+.icon-bg-rejected { background: var(--danger-bg);   color: var(--danger); }
+.icon-bg-cancelled{ background: var(--border);      color: var(--text-muted); }
+.icon-bg-completed{ background: var(--info-bg);     color: var(--info); }
+
+/* Modal Actions */
+.modal-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+
+@media (max-width: 576px) {
+  .booking-card-top { flex-direction: column; }
+  .booking-card-actions { width: 100%; }
+  .booking-card-actions .btn-sphall { flex: 1; justify-content: center; }
+  .modal-actions { flex-direction: column; }
+}
+</style>

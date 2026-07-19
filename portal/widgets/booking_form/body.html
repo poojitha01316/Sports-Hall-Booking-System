@@ -1,0 +1,443 @@
+<!--
+  ============================================================
+  WIDGET: Booking Form (sphall_booking_form)
+  Page: Booking Page
+  Description: Full booking form with hall info, date/time
+               picker, validation, conflict check, and submit.
+  ============================================================
+-->
+
+<div class="sphall-booking-widget" ng-class="{'has-hall': c.data.hall}">
+
+  <!-- Breadcrumb -->
+  <div class="booking-breadcrumb-wrap">
+    <div class="container">
+      <nav class="sphall-breadcrumb">
+        <a href="?id=sphall_home">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="?id=sphall_hall_listing">Sports Halls</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Book a Hall</span>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container booking-container">
+    <div class="row">
+
+      <!-- ==================== LEFT: BOOKING FORM ==================== -->
+      <div class="col-lg-7 col-md-12">
+        <div class="sphall-card booking-form-card">
+          <div class="booking-form-header">
+            <div class="booking-header-icon">📋</div>
+            <div>
+              <h1 class="sphall-h3">Book a Sports Hall</h1>
+              <p class="sphall-caption">Complete the form below to submit your booking request</p>
+            </div>
+          </div>
+
+          <!-- Alert Messages -->
+          <div class="sphall-alert sphall-alert-success" ng-if="c.data.submitSuccess" role="alert" aria-live="polite">
+            <span class="alert-icon">✅</span>
+            <div>
+              <strong>Booking Submitted!</strong>
+              <p class="mb-0">Your booking <strong>{{c.data.bookingNumber}}</strong> has been submitted and is pending approval.</p>
+              <a href="?id=sphall_my_bookings" class="alert-link">View My Bookings →</a>
+            </div>
+          </div>
+
+          <div class="sphall-alert sphall-alert-danger" ng-if="c.data.submitError" role="alert" aria-live="polite">
+            <span class="alert-icon">⚠️</span>
+            <div>
+              <strong>Submission Failed</strong>
+              <p class="mb-0">{{c.data.errorMessage}}</p>
+            </div>
+          </div>
+
+          <!-- Conflict Warning -->
+          <div class="sphall-alert sphall-alert-warning" ng-if="c.data.conflictWarning" role="alert">
+            <span class="alert-icon">⚡</span>
+            <div>
+              <strong>Time Conflict Detected</strong>
+              <p class="mb-0">The selected time slot overlaps with an existing booking. Please choose a different time.</p>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <form
+            name="bookingForm"
+            class="booking-form"
+            ng-submit="c.submitBooking()"
+            novalidate
+            ng-if="!c.data.submitSuccess"
+          >
+
+            <!-- Hall Selection -->
+            <div class="sphall-form-group">
+              <label class="sphall-label" for="booking-hall">
+                Sports Hall <span class="required">*</span>
+              </label>
+              <select
+                class="sphall-select"
+                id="booking-hall"
+                ng-model="c.form.hall_sys_id"
+                ng-change="c.onHallChange()"
+                required
+                ng-class="{'error': bookingForm.hall.$invalid && bookingForm.hall.$touched}"
+                name="hall"
+                aria-required="true"
+              >
+                <option value="">-- Select a Sports Hall --</option>
+                <option
+                  ng-repeat="hall in c.data.availableHalls"
+                  value="{{hall.sys_id}}"
+                  ng-selected="hall.sys_id === c.form.hall_sys_id"
+                >{{hall.hall_name}} ({{c.getHallTypeLabel(hall.hall_type)}})</option>
+              </select>
+              <div class="sphall-error-msg" ng-if="bookingForm.hall.$invalid && bookingForm.hall.$touched">
+                Please select a sports hall.
+              </div>
+            </div>
+
+            <!-- Date -->
+            <div class="sphall-form-group">
+              <label class="sphall-label" for="booking-date">
+                Booking Date <span class="required">*</span>
+              </label>
+              <input
+                type="date"
+                class="sphall-input"
+                id="booking-date"
+                name="booking_date"
+                ng-model="c.form.booking_date"
+                ng-change="c.onDateChange()"
+                ng-min="c.data.minDate"
+                ng-max="c.data.maxDate"
+                required
+                ng-class="{'error': bookingForm.booking_date.$invalid && bookingForm.booking_date.$touched}"
+                aria-required="true"
+              />
+              <div class="sphall-error-msg" ng-if="bookingForm.booking_date.$invalid && bookingForm.booking_date.$touched">
+                Please select a valid future date (up to 90 days ahead).
+              </div>
+            </div>
+
+            <!-- Time Row -->
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="sphall-form-group">
+                  <label class="sphall-label" for="booking-start">
+                    Start Time <span class="required">*</span>
+                  </label>
+                  <select
+                    class="sphall-select"
+                    id="booking-start"
+                    name="start_time"
+                    ng-model="c.form.start_time"
+                    ng-change="c.onStartTimeChange()"
+                    required
+                    ng-class="{'error': bookingForm.start_time.$invalid && bookingForm.start_time.$touched}"
+                    aria-required="true"
+                  >
+                    <option value="">-- Start Time --</option>
+                    <option ng-repeat="slot in c.data.timeOptions" value="{{slot.value}}">{{slot.label}}</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="sphall-form-group">
+                  <label class="sphall-label" for="booking-end">
+                    End Time <span class="required">*</span>
+                  </label>
+                  <select
+                    class="sphall-select"
+                    id="booking-end"
+                    name="end_time"
+                    ng-model="c.form.end_time"
+                    ng-change="c.onEndTimeChange()"
+                    required
+                    ng-class="{'error': bookingForm.end_time.$invalid && bookingForm.end_time.$touched}"
+                    aria-required="true"
+                  >
+                    <option value="">-- End Time --</option>
+                    <option
+                      ng-repeat="slot in c.data.timeOptions"
+                      value="{{slot.value}}"
+                      ng-disabled="slot.value <= c.form.start_time"
+                    >{{slot.label}}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Duration indicator -->
+            <div class="booking-duration-bar" ng-if="c.form.start_time && c.form.end_time && !c.data.conflictWarning">
+              <div class="duration-dot"></div>
+              Duration: <strong>{{c.getDuration()}} hour(s)</strong>
+              <span ng-if="c.data.hall && c.data.hall.hourly_rate > 0" class="duration-cost">
+                — Estimated cost: <strong>${{c.getEstimatedCost()}}</strong>
+              </span>
+            </div>
+
+            <!-- Purpose -->
+            <div class="sphall-form-group">
+              <label class="sphall-label" for="booking-purpose">
+                Purpose <span class="required">*</span>
+              </label>
+              <textarea
+                class="sphall-textarea"
+                id="booking-purpose"
+                name="purpose"
+                ng-model="c.form.purpose"
+                rows="3"
+                maxlength="500"
+                placeholder="Describe the purpose of this booking (e.g., Team practice, Department tournament, Coaching session)"
+                required
+                ng-minlength="10"
+                ng-class="{'error': bookingForm.purpose.$invalid && bookingForm.purpose.$touched}"
+                aria-required="true"
+              ></textarea>
+              <div class="sphall-flex-between">
+                <div class="sphall-error-msg" ng-if="bookingForm.purpose.$invalid && bookingForm.purpose.$touched">
+                  Purpose is required (minimum 10 characters).
+                </div>
+                <span class="sphall-caption char-count">{{(c.form.purpose || '').length}}/500</span>
+              </div>
+            </div>
+
+            <!-- Attendees -->
+            <div class="sphall-form-group">
+              <label class="sphall-label" for="booking-attendees">
+                Expected Attendees
+              </label>
+              <input
+                type="number"
+                class="sphall-input"
+                id="booking-attendees"
+                name="attendees"
+                ng-model="c.form.attendees"
+                min="1"
+                ng-max="c.data.hall ? c.data.hall.capacity : 9999"
+                placeholder="How many people will attend?"
+              />
+              <div class="sphall-error-msg" ng-if="c.form.attendees > (c.data.hall && c.data.hall.capacity)">
+                ⚠️ Exceeds hall capacity of {{c.data.hall.capacity}} people.
+              </div>
+            </div>
+
+            <!-- Approval notice -->
+            <div class="approval-notice" ng-if="c.data.hall && c.data.hall.requires_approval">
+              <span class="approval-notice-icon">ℹ️</span>
+              <span>This hall requires <strong>manager approval</strong>. You will be notified by email once your booking is reviewed.</span>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="booking-form-actions">
+              <button
+                type="submit"
+                class="btn-sphall btn-sphall-primary btn-sphall-lg sphall-w-full"
+                id="submit-booking-btn"
+                ng-disabled="c.data.submitting || c.data.conflictWarning || bookingForm.$invalid"
+                aria-label="Submit booking"
+              >
+                <span ng-if="!c.data.submitting">
+                  📅 Submit Booking Request
+                </span>
+                <span ng-if="c.data.submitting" class="sphall-flex sphall-flex-center sphall-gap-sm">
+                  <span class="sphall-spinner" style="width:18px;height:18px;border-width:2px"></span>
+                  Submitting...
+                </span>
+              </button>
+
+              <a href="?id=sphall_hall_listing" class="btn-sphall btn-sphall-outline sphall-w-full" style="text-align:center">
+                ← Back to Halls
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==================== RIGHT: HALL INFO SIDEBAR ==================== -->
+      <div class="col-lg-5 col-md-12">
+
+        <!-- Hall Info Card -->
+        <div class="sphall-card hall-info-sidebar" ng-if="c.data.hall">
+          <img
+            ng-src="{{c.data.hall.image_url}}"
+            class="hall-sidebar-img"
+            alt="{{c.data.hall.hall_name}}"
+          />
+          <div class="hall-sidebar-body">
+            <span class="badge-sphall badge-available hall-sidebar-badge">✅ Available</span>
+            <h2 class="sphall-h4 mt-2">{{c.data.hall.hall_name}}</h2>
+            <p class="sphall-caption">{{c.getHallTypeLabel(c.data.hall.hall_type)}}</p>
+
+            <div class="hall-sidebar-meta">
+              <div class="sidebar-meta-row">
+                <span class="meta-icon">👥</span>
+                <span>Capacity: <strong>{{c.data.hall.capacity}} people</strong></span>
+              </div>
+              <div class="sidebar-meta-row">
+                <span class="meta-icon">📍</span>
+                <span>{{c.data.hall.location}}</span>
+              </div>
+              <div class="sidebar-meta-row" ng-if="c.data.hall.hourly_rate > 0">
+                <span class="meta-icon">💰</span>
+                <span>Rate: <strong>${{c.data.hall.hourly_rate}}/hour</strong></span>
+              </div>
+              <div class="sidebar-meta-row" ng-if="c.data.hall.hourly_rate == 0">
+                <span class="meta-icon">🎁</span>
+                <span><strong>Free to book</strong></span>
+              </div>
+            </div>
+
+            <!-- Amenities -->
+            <div class="sidebar-amenities" ng-if="c.data.hall.amenitiesList.length > 0">
+              <p class="sphall-label">Amenities</p>
+              <div>
+                <span class="sphall-amenity-tag" ng-repeat="a in c.data.hall.amenitiesList">{{a}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Availability Legend -->
+        <div class="sphall-card booking-legend" ng-if="c.data.slots.length > 0">
+          <h3 class="sphall-h4 mb-3">
+            📅 Slot Availability
+            <span class="sphall-caption ml-2" ng-if="c.form.booking_date">for {{c.form.booking_date}}</span>
+          </h3>
+          <div class="sphall-slot-grid">
+            <div
+              class="sphall-slot"
+              ng-repeat="slot in c.data.slots"
+              ng-class="slot.availability"
+              title="{{slot.slot_label}} — {{slot.availability}}"
+            >
+              {{slot.label}}
+            </div>
+          </div>
+          <div class="slot-legend">
+            <span class="slot-legend-item available">Available</span>
+            <span class="slot-legend-item booked">Booked</span>
+          </div>
+        </div>
+
+        <!-- Booking Rules -->
+        <div class="sphall-card booking-rules-card">
+          <h3 class="sphall-h4 mb-3">📌 Booking Rules</h3>
+          <ul class="rules-list">
+            <li>📅 Bookings can be made up to <strong>90 days</strong> in advance</li>
+            <li>🕐 Minimum booking duration: <strong>1 hour</strong></li>
+            <li>🏃 Bookings require <strong>manager approval</strong></li>
+            <li>❌ Cancel at least <strong>2 hours</strong> before the start time</li>
+            <li>🔄 No back-to-back overlapping bookings allowed</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<style>
+/* ==================== BOOKING WIDGET STYLES ==================== */
+.booking-breadcrumb-wrap {
+  background: var(--gradient-hero, linear-gradient(135deg, #0D47A1, #1565C0));
+  padding: 20px 0;
+}
+.booking-breadcrumb-wrap .sphall-breadcrumb a,
+.booking-breadcrumb-wrap .sphall-breadcrumb span { color: rgba(255,255,255,0.75); }
+.booking-breadcrumb-wrap .sphall-breadcrumb a:hover { color: white; }
+
+.booking-container { padding-top: 32px; padding-bottom: 64px; }
+
+.booking-form-card { padding: 32px; }
+.booking-form-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.booking-header-icon { font-size: 2rem; }
+.booking-form-header h1 { margin: 0; }
+
+/* Alerts */
+.sphall-alert {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.sphall-alert-success { background: var(--success-bg); border: 1px solid rgba(46,125,50,0.2); color: var(--success); }
+.sphall-alert-danger  { background: var(--danger-bg);  border: 1px solid rgba(198,40,40,0.2); color: var(--danger); }
+.sphall-alert-warning { background: var(--warning-bg); border: 1px solid rgba(230,81,0,0.2);  color: var(--warning); }
+.alert-icon { font-size: 1.25rem; flex-shrink: 0; }
+.alert-link { color: inherit; font-weight: 700; margin-top: 6px; display: inline-block; }
+
+/* Duration Bar */
+.booking-duration-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-glow);
+  color: var(--primary);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+.duration-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 1.5s infinite;
+}
+.duration-cost { margin-left: auto; }
+
+/* Char count */
+.char-count { color: var(--text-muted); font-size: 0.75rem; margin-left: auto; }
+
+/* Approval Notice */
+.approval-notice {
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--info-bg);
+  border-radius: 10px;
+  color: var(--info);
+  font-size: 0.875rem;
+  margin-bottom: 20px;
+  border: 1px solid rgba(2,119,189,0.2);
+}
+
+/* Form Actions */
+.booking-form-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+
+/* Hall Sidebar */
+.hall-info-sidebar { overflow: hidden; margin-bottom: 20px; }
+.hall-sidebar-img { width: 100%; height: 200px; object-fit: cover; }
+.hall-sidebar-body { padding: 20px; }
+.hall-sidebar-badge { margin-bottom: 8px; }
+.hall-sidebar-meta { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sidebar-meta-row { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: var(--text-secondary); }
+.meta-icon { width: 20px; flex-shrink: 0; }
+.sidebar-amenities { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+/* Slot Legend */
+.booking-legend { padding: 20px; margin-bottom: 20px; }
+.slot-legend { display: flex; gap: 16px; margin-top: 12px; }
+.slot-legend-item { font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.slot-legend-item.available { background: var(--success-bg); color: var(--success); }
+.slot-legend-item.booked    { background: var(--danger-bg);  color: var(--danger); }
+
+/* Rules */
+.booking-rules-card { padding: 20px; }
+.rules-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.rules-list li { font-size: 0.875rem; color: var(--text-secondary); }
+</style>

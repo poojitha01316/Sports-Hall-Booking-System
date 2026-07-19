@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  SYSTEM PROPERTIES
+  Application: x_snc_sphall
+  Description: Import to set all system properties for the
+               Sports Hall Booking System.
+  ============================================================
+-->
+<unload log_date="2024-01-01 00:00:00">
+
+  <sys_update_set action="INSERT_OR_UPDATE">
+    <application>Sports Hall Booking System</application>
+    <description>System Properties for Sports Hall Booking System</description>
+    <name>SPHALL System Properties</name>
+    <state>loaded</state>
+    <sys_class_name>sys_update_set</sys_class_name>
+    <sys_id>sphall_update_props</sys_id>
+  </sys_update_set>
+
+  <!-- ==================== BOOKING CONFIG ==================== -->
+
+  <!-- Booking number prefix -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Prefix for auto-generated booking numbers (e.g. SHB = SHB1001, SHB1002...)</description>
+    <name>x_snc_sphall.booking.prefix</name>
+    <type>string</type>
+    <value>SHB</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_prefix</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Booking number start -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Starting number for auto-generated booking numbers</description>
+    <name>x_snc_sphall.booking.start_number</name>
+    <type>integer</type>
+    <value>1000</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_start_num</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Cancellation window (hours) -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Minimum hours before booking start time that cancellation is allowed (default: 2)</description>
+    <name>x_snc_sphall.cancellation.hours</name>
+    <type>integer</type>
+    <value>2</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_cancel_hours</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Max days ahead for booking -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Maximum number of days in advance a user can make a booking (default: 90)</description>
+    <name>x_snc_sphall.max.days.ahead</name>
+    <type>integer</type>
+    <value>90</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_max_days</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Slot generation days -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Number of future days to generate time slots for (default: 30)</description>
+    <name>x_snc_sphall.slot.generation.days</name>
+    <type>integer</type>
+    <value>30</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_slot_days</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Operating hours start -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Hall operating hours start (24h format, e.g. 6 = 6:00 AM)</description>
+    <name>x_snc_sphall.operating.start.hour</name>
+    <type>integer</type>
+    <value>6</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_start_hr</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Operating hours end -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Hall operating hours end (24h format, e.g. 22 = 10:00 PM)</description>
+    <name>x_snc_sphall.operating.end.hour</name>
+    <type>integer</type>
+    <value>22</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_end_hr</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- ==================== NOTIFICATION CONFIG ==================== -->
+
+  <!-- Notification from email -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>From email address for all Sports Hall notifications</description>
+    <name>x_snc_sphall.notification.from_email</name>
+    <type>string</type>
+    <value>noreply-sportshall@yourcompany.com</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_from_email</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Notification from name -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Display name for all Sports Hall notification emails</description>
+    <name>x_snc_sphall.notification.from_name</name>
+    <type>string</type>
+    <value>Sports Hall Booking System</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_from_name</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Notifications enabled toggle -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Master toggle to enable/disable all email notifications (true/false)</description>
+    <name>x_snc_sphall.notification.enabled</name>
+    <type>true_false</type>
+    <value>true</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_notif_enabled</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- ==================== PORTAL CONFIG ==================== -->
+
+  <!-- Portal announcement banner text -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Optional announcement text shown on the Sports Hall portal home page (leave blank to hide)</description>
+    <name>x_snc_sphall.portal.announcement</name>
+    <type>string</type>
+    <value></value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_announce</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Items per page in hall listing -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Number of halls to show per page in the hall listing widget (default: 9)</description>
+    <name>x_snc_sphall.listing.page_size</name>
+    <type>integer</type>
+    <value>9</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_page_size</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Default hall image -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Default image URL shown for halls that don't have an image set</description>
+    <name>x_snc_sphall.default.hall.image</name>
+    <type>string</type>
+    <value>https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800&amp;q=80</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_default_img</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- ==================== MAINTENANCE CONFIG ==================== -->
+
+  <!-- Enable slot auto-generation -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Enable automatic time slot generation by the daily cleanup job (true/false)</description>
+    <name>x_snc_sphall.slot.auto_generate</name>
+    <type>true_false</type>
+    <value>true</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_auto_gen</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+  <!-- Cleanup old slots age (days) -->
+  <sys_properties action="INSERT_OR_UPDATE">
+    <description>Remove time slot records older than this many days (default: 31)</description>
+    <name>x_snc_sphall.cleanup.slot.days</name>
+    <type>integer</type>
+    <value>31</value>
+    <sys_class_name>sys_properties</sys_class_name>
+    <sys_id>sphall_prop_cleanup_days</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_properties>
+
+</unload>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  SAMPLE DATA: Sports Halls
+  Application: Sports Hall Booking System (x_snc_sphall)
+  Description: 8 sample sports halls across various types
+  ============================================================
+-->
+<unload log_date="2024-01-01 00:00:00">
+
+  <!-- Hall 1: Main Basketball Court -->
+  <x_snc_sphall_hall action="INSERT_OR_UPDATE">
+    <hall_name>Main Basketball Court</hall_name>
+    <hall_type>indoor_court</hall_type>
+    <capacity>200</capacity>
+    <location>Sports Complex, Block A, Ground Floor</location>
+    <description>&lt;p&gt;A professional-grade indoor basketball court with hardwood flooring, adjustable hoops, and LED lighting. Perfect for competitive matches, practice sessions, and tournaments. Equipped with electronic scoreboards and spectator seating.&lt;/p&gt;</description>
+    <status>active</status>
+    <image_url>https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800</image_url>
+    <amenities>Parking,Changing Rooms,Showers,Lockers,First Aid,Scoreboard,Spectator Seating</amenities>
+    <hourly_rate>50</hourly_rate>
+    <requires_approval>true</requires_approval>
+    <sys_id>sphall_data_hall_001</sys_id>
+  </x_snc_sphall_hall>
+
+  <!-- Hall 2: Olympic Swimming Pool -->
+  <x_snc_sphall_hall action="INSERT_OR_UPDATE">
+    <hall_name>Olympic Swimming Pool</hall_name>
+    <hall_type>swimming_pool</hall_type>
+    <capacity>100</capacity>
+    <location>Aquatics Center, Block B, Ground Floor</location>
+    <description>&lt;p&gt;An Olympic-size 50-meter swimming pool with 8 competition lanes, timing systems, and diving boards. Heated to competition standards (26°C). Suitable for swimming training, competitions, and leisure sessions.&lt;/p&gt;</description>
+    <status>active</status>
+    <image_url>https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800</image_url>
+    <amenities>Parking,Changing Rooms,Showers,Lockers,Lifeguard,Timing System,Diving Boards</amenities>
+    <hourly_rate>75</hourly_rate>
+    <requires_approval>true</requires_approval>
+    <sys_id>sphall_data_hall_002</sys_id>
+  </x_snc_sphall_hall>
+
+  <!-- Hall 3: Multipurpose Hall -->
+  <x_snc_sphall_hall action="INSERT_OR_UPDATE">
+    <hall_name>Multipurpose Sports Hall</hall_name>
+    <hall_type>multipurpose</hall_type>
+    <capacity>500</capacity>
+    <location>Main Campus, Building C, Level 1</location>
+    <description>&lt;p&gt;A versatile multipurpose hall suitable for badminton, volleyball, indoor cricket, and large events. Features a sprung wooden floor, retractable seating, and adjustable net systems for multiple sports configurations.&lt;/p&gt;</description>
+    <status>active</status>
+    <image_url>https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800</image_url>
+    <amenities>Parking,Changing Rooms,Showers,Lockers,Retractable Seating,PA System,Storage,First Aid</amenities>
+    <hourly_rate>100</hourly_rate>
+    <requires_approval>true</requires_approval>
+    <sys_id>sphall_data_hall_003</sys_id>
+  </x_snc_sphall_hall>
+
+  <!-- Hall 4: Fitness Gymnasium -->
+  <x_snc_sphall_hall action="INSERT_OR_UPDATE">
+    <hall_name>Fitness Gymnasium</hall_name>
+    <hall_type>gymnasium</hall_type>
+    <capacity>50</capacity>
+    <location>Sports Complex, Block A, First Floor</location>
+    <description>&lt;p&gt;A fully equipped fitness gymnasium with cardio machines, free weights, resistance machines, and a dedicated stretching zone. Air-conditioned with mirrored walls and rubber flooring.&lt;/p&gt;</description>
+    <status>active</status>
+    <image_url>https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800</image_url>
+    <amenities>Parking,Changing Rooms,Showers,Lockers,Water Station,Cardio Equipment,Free Weights,AC</amenities>
+    <hourly_rate>25</hourly_rate>
+    <requires_approval>false</requires_approval>
+    <sys_id>sphall_data_hall_004</sys_id>
+  </x_snc_sphall_hall>
+
+  <!-- Hall 5: Outdoor Football Ground -->
+  <x_snc_sphall_hall action="INSERT_OR_UPDATE">
+    <hall_name>Outdoor Football Ground</hall_name>
+    <hall_type>outdoor_ground</hall_type>
+    <capacity>1000</capacity>
+    <location>East Campus, Outdoor Area</location>
+    <description>&lt;p&gt;A FIFA-standard natural grass football pitch with full-size goals, floodlights for evening play, and covered dugouts. Suitable for 11-a-side football, 5-a-side with portable goals, and athletics training.&lt;/p&gt;</description>
+    <status>active</status>
+    <image_url>https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800</image_url>
+    <amenities>Parking,Floodlights,Dugouts,Changing Rooms,Showers,Storage,First Aid</amenities>
+    <hourly_rate>60</hourly_rate>
+    <requires_approval>true</requires_approval>
+    <sys_id>sphall_data_hall_005</sys_id>
+  </x_snc_sphall_hall>
+
+  <!-- Hall 6: Squash Courts -->
+  <x_snc_sphall_hall action="INSERT_OR_UPDATE">
+    <hall_name>Squash Courts (4 Courts)</hall_name>
+    <hall_type>indoor_court</hall_type>
+    <capacity>16</capacity>
+    <location>Sports Complex, Block D, Ground Floor</location>
+    <description>&lt;p&gt;Four professional squash courts with glass back walls for spectator viewing. Courts are WSF-standard with premium flooring and lighting. Equipment hire available at reception.&lt;/p&gt;</description>
+    <status>active</status>
+    <image_url>https://images.unsplash.com/photo-1554284126-aa88f22d8b74?w=800</image_url>
+    <amenities>Parking,Changing Rooms,Showers,Lockers,Equipment Hire,Glass Back Walls</amenities>
+    <hourly_rate>30</hourly_rate>
+    <requires_approval>false</requires_approval>
+    <sys_id>sphall_data_hall_006</sys_id>
+  </x_snc_sphall_hall>
+
+  <!-- Hall 7: Tennis Courts -->
+  <x_snc_sphall_hall action="INSERT_OR_UPDATE">
+    <hall_name>Tennis Courts Complex</hall_name>
+    <hall_type>outdoor_ground</hall_type>
+    <capacity>40</capacity>
+    <location>West Campus, Outdoor Courts Area</location>
+    <description>&lt;p&gt;Six all-weather hard-surface tennis courts with ball machine hire available. Floodlit for evening play. Suitable for singles, doubles, coaching sessions, and tournaments.&lt;/p&gt;</description>
+    <status>active</status>
+    <image_url>https://images.unsplash.com/photo-1544298621-35a989e4bfa3?w=800</image_url>
+    <amenities>Parking,Floodlights,Equipment Hire,Ball Machine,Seating,Water Station</amenities>
+    <hourly_rate>20</hourly_rate>
+    <requires_approval>false</requires_approval>
+    <sys_id>sphall_data_hall_007</sys_id>
+  </x_snc_sphall_hall>
+
+  <!-- Hall 8: Yoga & Dance Studio (Under Maintenance) -->
+  <x_snc_sphall_hall action="INSERT_OR_UPDATE">
+    <hall_name>Yoga &amp; Dance Studio</hall_name>
+    <hall_type>multipurpose</hall_type>
+    <capacity>30</capacity>
+    <location>Sports Complex, Block A, Second Floor</location>
+    <description>&lt;p&gt;A dedicated studio for yoga, pilates, dance, and martial arts classes. Features a sprung wooden floor, mirrored walls, barre, and sound system. Currently undergoing renovation.&lt;/p&gt;</description>
+    <status>maintenance</status>
+    <image_url>https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800</image_url>
+    <amenities>Mirrors,Barre,Sound System,AC,Yoga Mats</amenities>
+    <hourly_rate>35</hourly_rate>
+    <requires_approval>false</requires_approval>
+    <sys_id>sphall_data_hall_008</sys_id>
+  </x_snc_sphall_hall>
+
+</unload>

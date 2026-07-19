@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  ACL DEFINITIONS: Sports Hall Booking System
+  Application: x_snc_sphall
+  Description: Role-based Access Control rules for all 4 tables
+  ============================================================
+
+  ACL Matrix Summary:
+  ┌─────────────────────────────┬───────┬─────────┬──────┐
+  │ Table / Operation           │ Admin │ Manager │ User │
+  ├─────────────────────────────┼───────┼─────────┼──────┤
+  │ Hall - Read                 │  ✅   │   ✅    │  ✅  │
+  │ Hall - Create               │  ✅   │   ❌    │  ❌  │
+  │ Hall - Write                │  ✅   │   ❌    │  ❌  │
+  │ Hall - Delete               │  ✅   │   ❌    │  ❌  │
+  ├─────────────────────────────┼───────┼─────────┼──────┤
+  │ Booking - Read (own)        │  ✅   │   ✅    │  ✅  │
+  │ Booking - Read (all)        │  ✅   │   ✅    │  ❌  │
+  │ Booking - Create            │  ✅   │   ✅    │  ✅  │
+  │ Booking - Write (approve)   │  ✅   │   ✅    │  ❌  │
+  │ Booking - Write (own/cancel)│  ✅   │   ✅    │  ✅  │
+  │ Booking - Delete            │  ✅   │   ❌    │  ❌  │
+  ├─────────────────────────────┼───────┼─────────┼──────┤
+  │ Time Slot - Read            │  ✅   │   ✅    │  ✅  │
+  │ Time Slot - Write           │  ✅   │   ❌    │  ❌  │
+  ├─────────────────────────────┼───────┼─────────┼──────┤
+  │ Notification - Read         │  ✅   │   ✅    │  ❌  │
+  │ Notification - Write        │  ✅   │   ❌    │  ❌  │
+  └─────────────────────────────┴───────┴─────────┴──────┘
+-->
+<unload log_date="2024-01-01 00:00:00">
+
+  <sys_update_set action="INSERT_OR_UPDATE">
+    <application>Sports Hall Booking System</application>
+    <description>ACL definitions for all SPHALL tables</description>
+    <name>SPHALL Phase 5 - ACLs</name>
+    <state>loaded</state>
+    <sys_class_name>sys_update_set</sys_class_name>
+    <sys_id>sphall_update_set_acls</sys_id>
+  </sys_update_set>
+
+  <!-- ==================== SPORTS HALL TABLE ACLs ==================== -->
+
+  <!-- Hall READ: Any authenticated user with any sphall role -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Allow any authenticated sphall user to read hall records</description>
+    <name>x_snc_sphall_hall</name>
+    <operation>read</operation>
+    <role>x_snc_sphall_user</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_hall_read</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- Hall CREATE: Admin only -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admins can create hall records</description>
+    <name>x_snc_sphall_hall</name>
+    <operation>create</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_hall_create</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- Hall WRITE: Admin only -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admins can update hall records</description>
+    <name>x_snc_sphall_hall</name>
+    <operation>write</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_hall_write</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- Hall DELETE: Admin only -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admins can delete hall records</description>
+    <name>x_snc_sphall_hall</name>
+    <operation>delete</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_hall_delete</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- ==================== BOOKING TABLE ACLs ==================== -->
+
+  <!-- Booking READ: Own bookings OR admin/manager sees all -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Users can read own bookings; admin/manager can read all</description>
+    <name>x_snc_sphall_booking</name>
+    <operation>read</operation>
+    <role>x_snc_sphall_user</role>
+    <script>// Allow if admin/manager OR the booking belongs to the current user
+answer = gs.hasRole('x_snc_sphall_admin') ||
+         gs.hasRole('x_snc_sphall_manager') ||
+         current.requested_by == gs.getUserID();</script>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_booking_read</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- Booking CREATE: Any sphall user -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Any sphall user can create bookings</description>
+    <name>x_snc_sphall_booking</name>
+    <operation>create</operation>
+    <role>x_snc_sphall_user</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_booking_create</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- Booking WRITE: Own booking (cancel) OR admin/manager (approve/reject) -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Users can update own bookings; admin/manager can update any</description>
+    <name>x_snc_sphall_booking</name>
+    <operation>write</operation>
+    <role>x_snc_sphall_user</role>
+    <script>// Admins and managers can write any booking
+// Users can only write their own bookings (e.g., cancel)
+answer = gs.hasRole('x_snc_sphall_admin') ||
+         gs.hasRole('x_snc_sphall_manager') ||
+         current.requested_by == gs.getUserID();</script>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_booking_write</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- Booking.status field WRITE: Only admin/manager can change status field -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admin/manager can directly change booking status field</description>
+    <name>x_snc_sphall_booking.status</name>
+    <operation>write</operation>
+    <role>x_snc_sphall_manager</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_booking_status_write</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>field</type>
+  </sys_security_acl>
+
+  <!-- Booking DELETE: Admin only -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admins can hard-delete booking records</description>
+    <name>x_snc_sphall_booking</name>
+    <operation>delete</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_booking_delete</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- ==================== TIME SLOT ACLs ==================== -->
+
+  <!-- Time Slot READ: All sphall users -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Any sphall user can read time slots (for availability checking)</description>
+    <name>x_snc_sphall_time_slot</name>
+    <operation>read</operation>
+    <role>x_snc_sphall_user</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_slot_read</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- Time Slot WRITE: Admin only (managed by business rules/script includes) -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admin can directly manage time slots</description>
+    <name>x_snc_sphall_time_slot</name>
+    <operation>write</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_slot_write</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- ==================== NOTIFICATION LOG ACLs ==================== -->
+
+  <!-- Notification READ: Admin and Manager only -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Only admin and manager can view notification logs</description>
+    <name>x_snc_sphall_notification</name>
+    <operation>read</operation>
+    <role>x_snc_sphall_manager</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_notif_read</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+  <!-- Notification WRITE: Admin only (system managed) -->
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <admin_overrides>true</admin_overrides>
+    <description>Notification records are system-managed (admin only for manual edits)</description>
+    <name>x_snc_sphall_notification</name>
+    <operation>write</operation>
+    <role>x_snc_sphall_admin</role>
+    <script/>
+    <sys_class_name>sys_security_acl</sys_class_name>
+    <sys_id>sphall_acl_notif_write</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <type>record</type>
+  </sys_security_acl>
+
+</unload>

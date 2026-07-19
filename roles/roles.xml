@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  ROLES: Sports Hall Booking System
+  Application: x_snc_sphall
+  Description: Role definitions for Admin, Manager, and User
+  ============================================================
+-->
+<unload log_date="2024-01-01 00:00:00">
+
+  <sys_update_set action="INSERT_OR_UPDATE">
+    <application>Sports Hall Booking System</application>
+    <description>Role definitions for Sports Hall Booking System</description>
+    <name>SPHALL Phase 1 - Roles</name>
+    <state>loaded</state>
+    <sys_class_name>sys_update_set</sys_class_name>
+    <sys_id>sphall_update_set_roles</sys_id>
+  </sys_update_set>
+
+  <!-- ==================== ADMIN ROLE ==================== -->
+  <sys_user_role action="INSERT_OR_UPDATE">
+    <assignable_by/>
+    <can_delegate>false</can_delegate>
+    <description>Sports Hall System Administrator — Full access to manage halls, slots, approve/reject bookings, view all reports and analytics.</description>
+    <elevated_privilege>false</elevated_privilege>
+    <grantable>true</grantable>
+    <includes_roles/>
+    <name>x_snc_sphall_admin</name>
+    <suffix>admin</suffix>
+    <sys_class_name>sys_user_role</sys_class_name>
+    <sys_id>sphall_role_admin_001</sys_id>
+    <sys_name>x_snc_sphall_admin</sys_name>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_user_role>
+
+  <!-- ==================== MANAGER ROLE ==================== -->
+  <sys_user_role action="INSERT_OR_UPDATE">
+    <assignable_by>x_snc_sphall_admin</assignable_by>
+    <can_delegate>false</can_delegate>
+    <description>Sports Hall Manager — Can approve or reject bookings and view booking reports. Cannot create or delete halls.</description>
+    <elevated_privilege>false</elevated_privilege>
+    <grantable>true</grantable>
+    <includes_roles>x_snc_sphall_user</includes_roles>
+    <name>x_snc_sphall_manager</name>
+    <suffix>manager</suffix>
+    <sys_class_name>sys_user_role</sys_class_name>
+    <sys_id>sphall_role_manager_001</sys_id>
+    <sys_name>x_snc_sphall_manager</sys_name>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_user_role>
+
+  <!-- ==================== USER ROLE ==================== -->
+  <sys_user_role action="INSERT_OR_UPDATE">
+    <assignable_by>x_snc_sphall_admin</assignable_by>
+    <can_delegate>false</can_delegate>
+    <description>Sports Hall User — Can browse halls, check availability, submit bookings, view own booking history, and cancel pending bookings.</description>
+    <elevated_privilege>false</elevated_privilege>
+    <grantable>true</grantable>
+    <includes_roles/>
+    <name>x_snc_sphall_user</name>
+    <suffix>user</suffix>
+    <sys_class_name>sys_user_role</sys_class_name>
+    <sys_id>sphall_role_user_001</sys_id>
+    <sys_name>x_snc_sphall_user</sys_name>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+  </sys_user_role>
+
+  <!--
+    ==================== ROLE ASSIGNMENT NOTES ====================
+
+    After importing:
+    1. Navigate to User Administration > Users
+    2. Open target user record
+    3. In the Roles related list, click Edit
+    4. Add appropriate role:
+       - System Administrators → x_snc_sphall_admin
+       - Facility Managers     → x_snc_sphall_manager
+       - Regular Employees     → x_snc_sphall_user
+
+    Role Hierarchy:
+    x_snc_sphall_admin
+      └── (all permissions)
+    x_snc_sphall_manager
+      ├── Inherits: x_snc_sphall_user
+      └── Additional: approve/reject bookings
+    x_snc_sphall_user
+      └── Basic booking permissions
+  -->
+
+</unload>

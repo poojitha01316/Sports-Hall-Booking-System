@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  REPORTS: Sports Hall Booking System
+  Application: x_snc_sphall
+  Description: 6 standard report definitions
+  ============================================================
+-->
+<unload log_date="2024-01-01 00:00:00">
+
+  <sys_update_set action="INSERT_OR_UPDATE">
+    <application>Sports Hall Booking System</application>
+    <description>Report definitions for Sports Hall Booking System</description>
+    <name>SPHALL Phase 6 - Reports</name>
+    <state>loaded</state>
+    <sys_class_name>sys_update_set</sys_class_name>
+    <sys_id>sphall_update_set_reports</sys_id>
+  </sys_update_set>
+
+  <!-- ==================== REPORT 1: Bookings Per Hall ==================== -->
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Bookings per Sports Hall</title>
+    <table>x_snc_sphall_booking</table>
+    <type>bar</type>
+    <field>sports_hall</field>
+    <group_by>sports_hall</group_by>
+    <aggregate>COUNT</aggregate>
+    <description>Total number of bookings grouped by sports hall. Helps identify the most popular facilities.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_per_hall</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <chart_size>large</chart_size>
+    <is_published>true</is_published>
+    <show_empty_values>false</show_empty_values>
+  </sys_report>
+
+  <!-- ==================== REPORT 2: Monthly Booking Trend ==================== -->
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Monthly Booking Trend</title>
+    <table>x_snc_sphall_booking</table>
+    <type>line</type>
+    <field>requested_on</field>
+    <group_by>requested_on</group_by>
+    <aggregate>COUNT</aggregate>
+    <trend_field>requested_on</trend_field>
+    <trend>monthly</trend>
+    <description>Monthly booking volume trend over time. Use to identify peak periods and seasonal patterns.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_monthly_trend</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <chart_size>large</chart_size>
+    <is_published>true</is_published>
+  </sys_report>
+
+  <!-- ==================== REPORT 3: Pending Requests ==================== -->
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Pending Booking Requests</title>
+    <table>x_snc_sphall_booking</table>
+    <type>list</type>
+    <filter>status=pending</filter>
+    <field>number,requested_by,sports_hall,booking_date,start_time,end_time,purpose,requested_on</field>
+    <order_by>requested_on</order_by>
+    <description>List of all pending booking requests awaiting manager approval. Sort by oldest first to prioritize.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_pending</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <is_published>true</is_published>
+  </sys_report>
+
+  <!-- ==================== REPORT 4: Cancelled Bookings ==================== -->
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Cancelled Bookings</title>
+    <table>x_snc_sphall_booking</table>
+    <type>list</type>
+    <filter>status=cancelled</filter>
+    <field>number,requested_by,sports_hall,booking_date,cancellation_reason,requested_on</field>
+    <order_by_desc>requested_on</order_by_desc>
+    <description>History of all cancelled bookings. Useful for identifying patterns in cancellation reasons.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_cancelled</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <is_published>true</is_published>
+  </sys_report>
+
+  <!-- ==================== REPORT 5: Most Popular Hall (Pie) ==================== -->
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Most Popular Sports Halls</title>
+    <table>x_snc_sphall_booking</table>
+    <type>pie</type>
+    <field>sports_hall</field>
+    <group_by>sports_hall</group_by>
+    <aggregate>COUNT</aggregate>
+    <filter>status=IN=approved,completed</filter>
+    <description>Pie chart showing share of approved bookings per sports hall. Identifies the most popular facilities.</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_popular_halls</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <chart_size>medium</chart_size>
+    <is_published>true</is_published>
+    <show_empty_values>false</show_empty_values>
+  </sys_report>
+
+  <!-- ==================== REPORT 6: Booking Status Breakdown ==================== -->
+  <sys_report action="INSERT_OR_UPDATE">
+    <title>Booking Status Breakdown</title>
+    <table>x_snc_sphall_booking</table>
+    <type>donut</type>
+    <field>status</field>
+    <group_by>status</group_by>
+    <aggregate>COUNT</aggregate>
+    <description>Donut chart of all bookings broken down by status (pending, approved, rejected, cancelled, completed).</description>
+    <roles>x_snc_sphall_admin,x_snc_sphall_manager</roles>
+    <sys_class_name>sys_report</sys_class_name>
+    <sys_id>sphall_report_status_breakdown</sys_id>
+    <sys_package display_value="Sports Hall Booking System">x_snc_sphall</sys_package>
+    <sys_scope display_value="Sports Hall Booking System">x_snc_sphall</sys_scope>
+    <chart_size>medium</chart_size>
+    <is_published>true</is_published>
+  </sys_report>
+
+</unload>

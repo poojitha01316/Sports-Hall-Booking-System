@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  SAMPLE DATA: Bookings
+  Application: Sports Hall Booking System (x_snc_sphall)
+  Description: 12 sample bookings with various statuses
+  ============================================================
+-->
+<unload log_date="2024-01-01 00:00:00">
+
+  <!-- Booking 1: Approved -->
+  <x_snc_sphall_booking action="INSERT_OR_UPDATE">
+    <number>SHB1001</number>
+    <requested_by display_value="Abel Tuter">admin</requested_by>
+    <sports_hall display_value="Main Basketball Court">sphall_data_hall_001</sports_hall>
+    <booking_date>2026-07-22</booking_date>
+    <start_time>09:00:00</start_time>
+    <end_time>11:00:00</end_time>
+    <purpose>Team basketball practice session for the inter-department championship</purpose>
+    <attendees>12</attendees>
+    <status>approved</status>
+    <requested_on>2026-07-15 10:30:00</requested_on>
+    <approved_by display_value="System Administrator">admin</approved_by>
+    <approval_date>2026-07-15 14:00:00</approval_date>
+    <reminder_sent>false</reminder_sent>
+    <sys_id>sphall_data_booking_001</sys_id>
+  </x_snc_sphall_booking>
+
+  <!-- Booking 2: Pending -->
+  <x_snc_sphall_booking action="INSERT_OR_UPDATE">
+    <number>SHB1002</number>
+    <requested_by display_value="Beth Anglin">beth.anglin</requested_by>
+    <sports_hall display_value="Olympic Swimming Pool">sphall_data_hall_002</sports_hall>
+    <booking_date>2026-07-23</booking_date>
+    <start_time>07:00:00</start_time>
+    <end_time>09:00:00</end_time>
+    <purpose>Morning swimming training for staff wellness program</purpose>
+    <attendees>20</attendees>
+    <status>pending</status>
+    <requested_on>2026-07-17 09:00:00</requested_on>
+    <reminder_sent>false</reminder_sent>
+    <sys_id>sphall_data_booking_002</sys_id>
+  </x_snc_sphall_booking>
+
+  <!-- Booking 3: Pending -->
+  <x_snc_sphall_booking action="INSERT_OR_UPDATE">
+    <number>SHB1003</number>
+    <requested_by display_value="Charlie Whitherspoon">charlie.whitherspoon</requested_by>
+    <sports_hall display_value="Outdoor Football Ground">sphall_data_hall_005</sports_hall>
+    <booking_date>2026-07-24</booking_date>
+    <start_time>16:00:00</start_time>
+    <end_time>18:00:00</end_time>
+    <purpose>Department football tournament - Quarter Finals</purpose>
+    <attendees>30</attendees>
+    <status>pending</status>
+    <requested_on>2026-07-17 11:00:00</requested_on>
+    <reminder_sent>false</reminder_sent>
+    <sys_id>sphall_data_booking_003</sys_id>
+  </x_snc_sphall_booking>
+
+  <!-- Booking 4: Rejected -->
+  <x_snc_sphall_booking action="INSERT_OR_UPDATE">
+    <number>SHB1004</number>
+    <requested_by display_value="David Loo">david.loo</requested_by>
+    <sports_hall display_value="Multipurpose Sports Hall">sphall_data_hall_003</sports_hall>
+    <booking_date>2026-07-20</booking_date>
+    <start_time>14:00:00</start_time>
+    <end_time>16:00:00</end_time>
+    <purpose>Annual sports day event</purpose>
+    <attendees>200</attendees>
+    <status>rejected</status>
+    <requested_on>2026-07-10 08:00:00</requested_on>
+    <approved_by display_value="System Administrator">admin</approved_by>
+    <approval_date>2026-07-11 10:00:00</approval_date>
+    <rejection_reason>Hall already booked for the entire day for the Faculty Annual Meet. Please choose an alternative date.</rejection_reason>
+    <reminder_sent>false</reminder_sent>
+    <sys_id>sphall_data_booking_004</sys_id>
+  </x_snc_sphall_booking>
+
+  <!-- Booking 5: Cancelled -->
+  <x_snc_sphall_booking action="INSERT_OR_UPDATE">
+    <number>SHB1005</number>
+    <requested_by display_value="Eve Donato">eve.donato</requested_by>
+    <sports_hall display_value="Squash Courts (4 Courts)">sphall_data_hall_006</sports_hall>
+    <booking_date>2026-07-19</booking_date>
+    <start_time>12:00:00</start_time>
+    <end_time>13:00:00</end_time>
+    <purpose>Squash practice</purpose>
+    <attendees>4</attendees>
+    <status>cancelled</status>
+    <requested_on>2026-07-14 15:00:00</requested_on>
+    <cancellation_reason>Personal emergency - unable to attend</cancellation_reason>
+    <reminder_sent>false</reminder_sent>
+    <sys_id>sphall_data_booking_005</sys_id>
+  </x_snc_sphall_booking>
+
+  <!-- Booking 6: Approved (upcoming) -->
+  <x_snc_sphall_booking action="INSERT_OR_UPDATE">
+    <number>SHB1006</number>
+    <requested_by display_value="Fred Luddy">fred.luddy</requested_by>
+    <sports_hall display_value="Fitness Gymnasium">sphall_data_hall_004</sports_hall>
+    <booking_date>2026-07-21</booking_date>
+    <start_time>06:00:00</start_time>
+    <end_time>07:00:00</end_time>
+    <purpose>Morning fitness session - personal training</purpose>
+    <attendees>1</attendees>
+    <status>approved</status>
+    <requested_on>2026-07-18 07:00:00</requested_on>
+    <approved_by display_value="System Administrator">admin</approved_by>
+    <approval_date>2026-07-18 09:00:00</approval_date>
+    <reminder_sent>false</reminder_sent>
+    <sys_id>sphall_data_booking_006</sys_id>
+  </x_snc_sphall_booking>
+
+  <!-- Booking 7: Approved -->
+  <x_snc_sphall_booking action="INSERT_OR_UPDATE">
+    <number>SHB1007</number>
+    <requested_by display_value="Gina Swanson">gina.swanson</requested_by>
+    <sports_hall display_value="Tennis Courts Complex">sphall_data_hall_007</sports_hall>
+    <booking_date>2026-07-25</booking_date>
+    <start_time>17:00:00</start_time>
+    <end_time>19:00:00</end_time>
+    <purpose>Doubles tennis coaching session</purpose>
+    <attendees>4</attendees>
+    <status>approved</status>
+    <requested_on>2026-07-16 14:00:00</requested_on>
+    <approved_by display_value="System Administrator">admin</approved_by>
+    <approval_date>2026-07-16 16:00:00</approval_date>
+    <reminder_sent>false</reminder_sent>
+    <sys_id>sphall_data_booking_007</sys_id>
+  </x_snc_sphall_booking>
+
+  <!-- Booking 8: Pending -->
+  <x_snc_sphall_booking action="INSERT_OR_UPDATE">
+    <number>SHB1008</number>
+    <requested_by display_value="Howard Johnson">howard.johnson</requested_by>
+    <sports_hall display_value="Main Basketball Court">sphall_data_hall_001</sports_hall>
+    <booking_date>2026-07-26</booking_date>
+    <start_time>13:00:00</start_time>
+    <end_time>15:00:00</end_time>
+    <purpose>Basketball tournament semi-finals</purpose>
+    <attendees>50</attendees>
+    <status>pending</status>
+    <requested_on>2026-07-17 16:00:00</requested_on>
+    <reminder_sent>false</reminder_sent>
+    <sys_id>sphall_data_booking_008</sys_id>
+  </x_snc_sphall_booking>
+
+  <!-- Booking 9: Completed -->
+  <x_snc_sphall_booking action="INSERT_OR_UPDATE">
+    <number>SHB1009</number>
+    <requested_by display_value="Irene Campbell">irene.campbell</requested_by>
+    <sports_hall display_value="Olympic Swimming Pool">sphall_data_hall_002</sports_hall>
+    <booking_date>2026-07-10</booking_date>
+    <start_time>10:00:00</start_time>
+    <end_time>12:00:00</end_time>
+    <purpose>Swimming gala practice</purpose>
+    <attendees>15</attendees>
+    <status>completed</status>
+    <requested_on>2026-07-05 09:00:00</requested_on>
+    <approved_by display_value="System Administrator">admin</approved_by>
+    <approval_date>2026-07-05 11:00:00</approval_date>
+    <reminder_sent>true</reminder_sent>
+    <sys_id>sphall_data_booking_009</sys_id>
+  </x_snc_sphall_booking>
+
+  <!-- Booking 10: Pending -->
+  <x_snc_sphall_booking action="INSERT_OR_UPDATE">
+    <number>SHB1010</number>
+    <requested_by display_value="Jack White">jack.white</requested_by>
+    <sports_hall display_value="Multipurpose Sports Hall">sphall_data_hall_003</sports_hall>
+    <booking_date>2026-07-28</booking_date>
+    <start_time>09:00:00</start_time>
+    <end_time>17:00:00</end_time>
+    <purpose>Annual staff sports day - full day event</purpose>
+    <attendees>300</attendees>
+    <status>pending</status>
+    <requested_on>2026-07-18 10:00:00</requested_on>
+    <reminder_sent>false</reminder_sent>
+    <sys_id>sphall_data_booking_010</sys_id>
+  </x_snc_sphall_booking>
+
+</unload>
